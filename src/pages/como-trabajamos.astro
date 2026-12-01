@@ -125,6 +125,19 @@ const pasos = [
     .como-hero { display: block; min-height: auto; padding-bottom: 3rem; }
     .como-lead { position: static; margin: 2rem auto 0; }
   }
+  /* Celular: la portada es una pantalla estática con el título y la bajada
+     centrados en el alto (igual que Qué hacemos); queda pegada un tramo antes
+     de pasar a los pasos. */
+  @media (max-width: 699px) and (min-height: 560px) {
+    .como-hero { height: calc(100svh + 50svh); padding: 0; }
+    .como-hero__inner {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      justify-content: center;
+      padding: 4rem var(--gutter) 0; /* el alto del header */
+    }
+  }
 
   /* ---------- Pasos ----------
      Base (sin JS): los cuatro pasos, uno debajo del otro. Cada renglón lleva

@@ -204,16 +204,13 @@ const datos = [
     height: auto;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    filter: var(--foto-bn);
-    transition: filter 0.4s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  /* con el mouse encima, la foto pasa a color (solo con mouse real: en touch el
-     :hover queda pegado) */
+  /* en la ficha de la obra las fotos y los videos van siempre a color; con el
+     mouse encima se agrandan un poco (solo con mouse real: en touch el :hover
+     queda pegado) */
   @media (hover: hover) and (pointer: fine) {
-    .obra-page__hero:hover img {
-      filter: var(--foto-color);
-      transform: scale(1.04);
-    }
+    .obra-page__hero:hover img { transform: scale(1.04); }
   }
 
   /* fotos de la obra */
@@ -234,8 +231,7 @@ const datos = [
     /* cada foto con su forma: las verticales no se recortan a horizontal */
     aspect-ratio: 3 / 2;
     object-fit: cover;
-    filter: var(--foto-bn);
-    transition: filter 0.4s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .obra-galeria img[data-orient="c"] { aspect-ratio: 1 / 1; }
   .obra-galeria img[data-orient="m"] { aspect-ratio: 4 / 3; }
@@ -243,10 +239,7 @@ const datos = [
   .obra-galeria video { aspect-ratio: 4 / 5; }
   @media (hover: hover) and (pointer: fine) {
     .obra-galeria li:hover img,
-    .obra-galeria li:hover video {
-      filter: var(--foto-color);
-      transform: scale(1.04);
-    }
+    .obra-galeria li:hover video { transform: scale(1.04); }
   }
 
   /* obra anterior / siguiente */

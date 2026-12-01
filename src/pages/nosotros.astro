@@ -54,6 +54,7 @@ const pilares = [
 
   <main class="nosotros">
     <header class="nos-head">
+     <div class="nos-head__inner">
       <!-- Degular con tildes dibujadas aparte (la demo no las trae); el nombre
            accesible va en aria-label -->
       <h1 class="nos-title page-title caps" aria-label="Quiénes somos" data-reveal>
@@ -67,6 +68,17 @@ const pilares = [
           <path d="M7 2v10M3 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3" />
         </svg>
       </a>
+      <!-- solo celular: "Somos Belfast." y la bajada aparecen ya en la primera
+           pantalla, debajo del título (en el resto de los anchos se ven en el bloque
+           de abajo y esto queda oculto). Es una copia visual: el texto que leen los
+           lectores de pantalla es el de abajo. -->
+      <div class="nos-head__somos" aria-hidden="true" data-reveal>
+        <p class="somos__name caps" set:html={degular("Somos Belfast.")} />
+        <p class="somos__lead page-lead">
+          Construimos y gestionamos obras junto a propietarios y estudios de arquitectura.
+        </p>
+      </div>
+     </div>
     </header>
 
     <!-- Bloque fijo: el texto queda pegado y entra por partes al scrollear (ver
@@ -211,6 +223,49 @@ const pilares = [
   @media (max-width: 699px) {
     .nos-head { min-height: auto; padding-bottom: 0; margin-bottom: clamp(3rem, 8vw, 5rem); }
     .nos-sub { position: static; margin-top: 2rem; }
+  }
+  /* Celular: la portada es una pantalla estática con el título y el botón
+     centrados en el alto (igual que Qué hacemos); queda pegada un tramo antes
+     de pasar a "Somos Belfast". */
+  @media (max-width: 699px) and (min-height: 560px) {
+    .nosotros { padding-top: 0; }
+    .nos-head { height: calc(100svh + 50svh); margin-bottom: 0; }
+    .nos-head__inner {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 4rem; /* el alto del header */
+    }
+    /* la primera pantalla lleva el título y, debajo, "Somos Belfast." con su
+       bajada; el botón no va. En la pantalla de abajo (con scroll) entran "Tenemos
+       más de 30 años..." y los dos párrafos. */
+    .nos-sub { display: none; }
+    .nos-head__somos {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+    /* el original queda solo para lectores de pantalla (oculto a la vista) */
+    .somos > .somos__name,
+    .somos > .somos__lead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+  }
+  .nos-head__somos { display: none; }
+  @media (max-width: 699px) and (min-height: 560px) {
+    .nos-head__somos { display: flex; }
   }
 
   /* ---------- Somos Belfast ---------- */
@@ -360,11 +415,24 @@ const pilares = [
   const stage = scene?.querySelector<HTMLElement>(".somos-stage");
   const list = document.querySelector<HTMLElement>("[data-somos]");
   if (scene && stage && list) {
+    // En celular (misma condición que el CSS) "Somos Belfast." y la bajada ya
+    // están en la primera pantalla: acá solo entran la cifra y los párrafos. La
+    // lista se actualiza sola si cambia el ancho (se gira el teléfono).
+    const celular = window.matchMedia("(max-width: 699px) and (min-height: 560px)");
+    const items: HTMLElement[] = [];
+    const filas = () => {
+      items.length = 0;
+      (Array.from(list.children) as HTMLElement[]).forEach((el) => {
+        if (!(celular.matches && el.matches(".somos__name, .somos__lead"))) items.push(el);
+      });
+    };
+    filas();
+    window.addEventListener("resize", filas);
     stageRows({
       scene,
       stage,
       list,
-      items: Array.from(list.children) as HTMLElement[],
+      items,
       prefix: "somos-scene",
       // el texto va centrado en la pantalla: entra mientras queda fijo
       start: 0.3,

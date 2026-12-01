@@ -119,6 +119,11 @@ const F = {
   sbVideoComedor: video("/video/obras/santa-barbara-1.mp4", "Comedor con mesa larga, sillas y cortinas frente a la galería"),
   sbVideoPasillo: video("/video/obras/santa-barbara-2.mp4", "Pasillo con placard blanco y piso de piedra"),
 
+  puentesVideo1: video("/video/obras/puentes-258-1.mp4", "Recorrido en video por la obra de Puentes 258"),
+  puentesVideo2: video("/video/obras/puentes-258-2.mp4", "Segundo recorrido en video por la obra de Puentes 258"),
+  virazonVideo1: video("/video/obras/virazon-88-1.mp4", "Recorrido en video por la obra de Virazón 88"),
+  virazonVideo2: video("/video/obras/virazon-88-2.mp4", "Segundo recorrido en video por la obra de Virazón 88"),
+
   castoresFachada: foto(castoresFachada, "Fachada blanca de la casa con ventanal, escalones de piedra y jardín"),
   castoresFrente: foto(castoresFrente, "Frente de la casa blanca con acceso de piedra, árboles y un auto estacionado"),
   castoresContrafrente: foto(castoresContrafrente, "Contrafrente de la casa blanca con pileta, escalones y jardín"),
@@ -127,7 +132,7 @@ const F = {
 };
 
 // Las 8 fotos de la secuencia que acompaña al slogan del inicio (verticales,
-// empieza por la cocina). La de contacto es la tercera (`fotos[2]`).
+// empieza por la cocina).
 export const fotos = [
   F.sbCocina,
   F.puertosEntrada,
@@ -186,7 +191,10 @@ const datos = [
     estado: "en-proceso",
     estudio: "Pacífica Arquitectura",
     principal: F.virazonEscalera,
-    galeria: [F.virazonEstructura, F.virazonEscalera2, F.virazonPasillo, F.virazonTerraza, F.virazonCielorraso, F.virazonLosa],
+    galeria: [
+      F.virazonEstructura, F.virazonVideo1, F.virazonEscalera2, F.virazonPasillo, F.virazonVideo2,
+      F.virazonTerraza, F.virazonCielorraso, F.virazonLosa,
+    ],
   },
   {
     slug: "castores-49",
@@ -223,7 +231,10 @@ const datos = [
     estado: "en-proceso",
     estudio: "Lucio Gernaert",
     principal: F.puentesVentana,
-    galeria: [F.puentesAmbiente, F.puentesCielo, F.puentesEscalera, F.puentesLosa, F.puentesPared, F.puentesPuntales],
+    galeria: [
+      F.puentesAmbiente, F.puentesVideo1, F.puentesCielo, F.puentesEscalera, F.puentesVideo2,
+      F.puentesLosa, F.puentesPared, F.puentesPuntales,
+    ],
   },
 ];
 

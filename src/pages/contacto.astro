@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Destello from "../components/Destello.astro";
-import { fotos } from "../data/obras.js";
+import oficinaAfuera from "../assets/oficina-afuera.jpg";
 
 // Dónde se envía el formulario: URL de un servicio que reciba un POST con JSON
 // (nombre, email, telefono, ubicacion, mensaje) y lo mande a info@belfastcm.com.
@@ -15,8 +15,11 @@ const whatsapp = "https://wa.me/5491130498308";
 const telefono = "+54 9 11 3049-8308";
 const correo = "info@belfastcm.com";
 
-// PROVISORIO: foto cualquiera hasta tener la definitiva
-const foto = fotos[2];
+// La oficina vista desde afuera (la foto que mandó la clienta)
+const foto = {
+  src: oficinaAfuera,
+  alt: "Frente de la oficina de Belfast: edificio de piedra clara con una columna, puerta de madera y escalera de acceso",
+};
 ---
 
 <Base
@@ -52,7 +55,7 @@ const foto = fotos[2];
       <figure class="ct-photo">
         <Image
           src={foto.src}
-          alt=""
+          alt={foto.alt}
           widths={[640, 960, 1280]}
           sizes="(max-width: 899px) 90vw, 32vw"
           format="webp"
@@ -206,12 +209,14 @@ const foto = fotos[2];
     aspect-ratio: 4 / 5;
     object-fit: cover;
     filter: var(--foto-bn);
-    transition: filter 0.4s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: filter 0.4s ease, scale 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
+  /* el zoom va con la propiedad "scale" (no "transform"): la animación de
+     scroll de abajo usa transform y se pisarían */
   @media (hover: hover) and (pointer: fine) {
     .ct-photo:hover img {
       filter: var(--foto-color);
-      transform: scale(1.04);
+      scale: 1.04;
     }
   }
   /* en celular la foto va más baja para que el formulario aparezca antes */
@@ -273,7 +278,8 @@ const foto = fotos[2];
   }
   .ct-scene--rise .ct-photo img {
     transform: scale(calc(1.15 - var(--p, 0) * 0.15));
-    transition: filter 0.4s ease; /* el zoom lo maneja el scroll */
+    /* la entrada la maneja el scroll (transform); el zoom del hover va aparte */
+    transition: filter 0.4s ease, scale 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .ct-scene--rise .ct-panel {
     opacity: var(--p, 0);
@@ -406,6 +412,8 @@ const foto = fotos[2];
   .ct-info__value:focus-visible svg { transform: translate(2px, -2px); }
   @media (max-width: 699px) {
     .ct-info__row { grid-template-columns: 1fr; }
+    /* separado del formulario (el botón y el aviso de privacidad) */
+    .ct-info { margin-top: 3.5rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
