@@ -1,0 +1,253 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+
+// Menú para llegar al panel real (Sveltia CMS, en /admin/). Cada link lleva
+// directo a esa colección puntual; si todavía no hay sesión, Sveltia pide el
+// login de GitHub primero y después deja en esa pantalla. Esta página solo es un
+// menú más claro: no maneja nada de eso. No va en el menú del sitio (no es algo
+// que un visitante deba encontrar) y está fuera del sitemap y con noindex.
+// Mismo orden en que se ven las páginas del sitio (Inicio de arriba a abajo,
+// después cada página, General al final).
+// Íconos de línea, blancos y negros (trazo fino, como las flechas del sitio)
+const ICONOS: Record<string, string> = {
+  inicio: "M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6",
+  obras: "M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3",
+  servicios: "M12 3 3 8l9 5 9-5-9-5zM3 13l9 5 9-5",
+  pasos: "M4 6l1.5 1.5L8 5M11 6h9M4 12l1.5 1.5L8 11M11 12h9M4 18l1.5 1.5L8 17M11 18h9",
+  nosotros: "M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a2.5 2.5 0 1 0 0-5M17.5 14.3c2 .6 3.5 2.6 3.5 5.7",
+  preguntas: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8M12 17h.01",
+  contacto: "M3 6h18v12H3zM3 7l9 7 9-7",
+  general: "M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4",
+};
+
+const grupos = [
+  { icono: "inicio", nombre: "Inicio → Portada", texto: "Video de fondo, texto de la flecha, título y descripción para Google", coleccion: "inicio-portada" },
+  { icono: "inicio", nombre: "Inicio → Slogan y fotos", texto: "La frase y las fotos que van pasando", coleccion: "inicio-slogan" },
+  { icono: "inicio", nombre: "Inicio → Presentación", texto: "Título, texto y botón", coleccion: "inicio-presentacion" },
+  { icono: "inicio", nombre: "Inicio → Nuestras obras", texto: "El título y cuáles 6 obras se ven en el inicio, y en qué orden", coleccion: "inicio-obras" },
+  { icono: "inicio", nombre: "Inicio → Bloque final", texto: "Título, texto y botón del cierre del inicio", coleccion: "inicio-final" },
+  { icono: "obras", nombre: "Obras → Página \"Obras\"", texto: "Textos de la página que lista las obras", coleccion: "obras-pagina" },
+  { icono: "obras", nombre: "Obras → Lista de obras", texto: "Agregar, borrar y ordenar obras, con sus fotos y videos", coleccion: "obras" },
+  { icono: "obras", nombre: "Obras → Bloque final", texto: "Título, texto y botón del cierre de la página Obras", coleccion: "obras-final" },
+  { icono: "obras", nombre: "Obras → Página de cada obra", texto: "Etiquetas y botones que se repiten en todas las obras", coleccion: "obras-ficha" },
+  { icono: "obras", nombre: "Obras → Bloque final de cada obra", texto: "Título, texto y botón del cierre de cada obra", coleccion: "obras-ficha-final" },
+  { icono: "servicios", nombre: "Qué hacemos → Presentación", texto: "Título y textos de la primera pantalla", coleccion: "que-hacemos-presentacion" },
+  { icono: "servicios", nombre: "Qué hacemos → Servicios", texto: "Los 6 servicios, con sus textos y etiquetas", coleccion: "que-hacemos-servicios" },
+  { icono: "servicios", nombre: "Qué hacemos → Bloque final", texto: "Título, texto y botón del cierre, y el aviso para seguir las redes", coleccion: "que-hacemos-final" },
+  { icono: "pasos", nombre: "Cómo trabajamos → Presentación", texto: "Título y bajada de la primera pantalla", coleccion: "como-presentacion" },
+  { icono: "pasos", nombre: "Cómo trabajamos → Pasos", texto: "Los 4 pasos de trabajo", coleccion: "como-pasos" },
+  { icono: "pasos", nombre: "Cómo trabajamos → Bloque final", texto: "Título, texto y botón del cierre", coleccion: "como-final" },
+  { icono: "nosotros", nombre: "Nosotros → Portada", texto: "Título y botón de la primera pantalla", coleccion: "nosotros-portada" },
+  { icono: "nosotros", nombre: "Nosotros → Somos Belfast", texto: "El texto de presentación de la empresa", coleccion: "nosotros-somos" },
+  { icono: "nosotros", nombre: "Nosotros → Pilares", texto: "Misión, visión y valores", coleccion: "nosotros-pilares" },
+  { icono: "preguntas", nombre: "Preguntas frecuentes → Textos", texto: "Título y avisos de la página", coleccion: "faq-textos" },
+  { icono: "preguntas", nombre: "Preguntas frecuentes → Preguntas", texto: "Las preguntas y sus respuestas", coleccion: "faq-preguntas" },
+  { icono: "preguntas", nombre: "Preguntas frecuentes → Bloque final", texto: "Título, texto y botón del cierre", coleccion: "faq-final" },
+  { icono: "contacto", nombre: "Contacto → Portada", texto: "Título y textos de la primera pantalla", coleccion: "contacto-portada" },
+  { icono: "contacto", nombre: "Contacto → Foto, formulario y datos", texto: "Foto de la oficina, botón y mensaje al enviar", coleccion: "contacto-formulario" },
+  { icono: "general", nombre: "General → Menú", texto: "Los nombres del menú de arriba", coleccion: "general-menu" },
+  { icono: "general", nombre: "General → Datos de contacto y redes", texto: "Teléfono, mail, dirección y redes", coleccion: "general-contacto" },
+  { icono: "general", nombre: "General → Página no encontrada", texto: "Lo que se ve en una dirección que no existe", coleccion: "general-404" },
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Belfast Construction Management - Editor</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/favicon.png" />
+  </head>
+  <body class="editor">
+    <!-- la misma barra del sitio, solo con el logo a la derecha (sin menú) -->
+    <Header sinLinks />
+    <main class="ed">
+      <!-- Portón de mail: un filtro cosmético, NO seguridad real. La lista de mails
+           queda visible en el JS del navegador; lo que protege de verdad la edición es
+           el login de GitHub (Sveltia, en /admin). Ver el script de abajo. -->
+      <section id="editor-gate" class="ed__gate">
+        <h1 class="ed__title">Editor del sitio</h1>
+        <p class="ed__lead">Esta sección es solo para el equipo de Belfast Construction Management.</p>
+        <form id="editor-gate-form" class="ed__form" novalidate>
+          <label for="editor-gate-email">Ingresá tu mail</label>
+          <input id="editor-gate-email" type="email" autocomplete="email" inputmode="email" required />
+          <button type="submit">Entrar</button>
+          <p id="editor-gate-error" class="ed__error hidden" role="alert">Ese mail no figura en la lista. Revisalo o escribinos.</p>
+        </form>
+      </section>
+
+      <section id="editor-content" class="ed__content hidden">
+        <h1 class="ed__title">Editor del sitio</h1>
+        <p class="ed__lead">Elegí qué querés cambiar. Los bloques están en el mismo orden en que se ven en el sitio.</p>
+
+        <div class="ed__login">
+          <strong>Antes de empezar:</strong> para editar el sitio se ingresa con una cuenta de GitHub. Es gratis y se crea en
+          un minuto, con el mail que prefieras. Una vez creada, nos avisás cuál es y nosotros le damos acceso al sitio. Desde
+          ese momento tenés que ingresar siempre con esa misma cuenta: es lo que garantiza que solo las personas autorizadas
+          puedan cambiar el contenido y que nadie más pueda entrar.
+        </div>
+
+        <ul class="ed__grid">
+          {
+            grupos.map((g) => (
+              <li>
+                <a class="ed__card" href={`/admin/#/collections/${g.coleccion}`}>
+                  <svg class="ed__card-icon" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={ICONOS[g.icono]} />
+                  </svg>
+                  <span class="ed__card-nombre">{g.nombre}</span>
+                  <span class="ed__card-texto">{g.texto}</span>
+                  <span class="ed__card-ir">Editar →</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  .editor { background: var(--bg); }
+  /* todo centrado en la página; arriba deja lugar a la barra fija con el logo */
+  .ed {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: clamp(7rem, 14vw, 10rem) var(--gutter) 5rem;
+    text-align: center;
+  }
+  .ed__title {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: var(--lh-title);
+    text-transform: uppercase;
+  }
+  .ed__lead { margin: 0 auto 2rem; max-width: 46ch; font-size: var(--fs-body); line-height: var(--lh-text); color: var(--grey-dark); }
+  .ed__gate { max-width: 28rem; margin: 0 auto; }
+  .ed__form { display: flex; flex-direction: column; align-items: stretch; gap: 0.75rem; text-align: left; }
+  .ed__form label { font-size: var(--fs-small); letter-spacing: 0.06em; text-transform: uppercase; color: var(--grey-mid); }
+  .ed__form input {
+    padding: 0.6rem 0;
+    font: inherit;
+    font-size: 1.05rem;
+    color: var(--ink);
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--ink);
+    border-radius: 0;
+  }
+  .ed__form input:focus { outline: 2px solid var(--yellow-03); outline-offset: 4px; }
+  .ed__form button {
+    align-self: center;
+    margin-top: 0.75rem;
+    padding: 0.8rem 1.6rem;
+    font: inherit;
+    color: #fff;
+    background: var(--ink);
+    border: 0;
+    cursor: pointer;
+  }
+  .ed__form button:focus-visible { outline: 2px solid var(--yellow-03); outline-offset: 4px; }
+  .ed__error { margin: 0; color: #b3261e; font-size: 0.9rem; }
+  .ed__login {
+    margin: 0 auto 2.5rem;
+    padding: 1.25rem 1.5rem;
+    max-width: 52rem;
+    font-size: 0.95rem;
+    line-height: var(--lh-text);
+    color: var(--grey-dark);
+    border: 1px solid var(--grey-line);
+  }
+  .ed__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ed__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: center;
+    height: 100%;
+    padding: 1.25rem 1.25rem 1.1rem;
+    border: 1px solid var(--grey-line);
+    border-bottom-width: 1px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .ed__card:hover,
+  .ed__card:focus-visible { border-color: var(--ink); background: #fafafa; }
+  .ed__card-icon {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ed__card-nombre { font-weight: 600; line-height: 1.25; }
+  .ed__card-texto { font-size: 0.9rem; line-height: 1.4; color: var(--grey-dark); flex: 1; }
+  .ed__card-ir { margin-top: 0.5rem; font-size: 0.85rem; color: var(--grey-mid); }
+  .hidden { display: none !important; }
+</style>
+
+<script>
+  // la barra del sitio (logo) se muestra recién cuando <html> tiene is-loaded; acá
+  // no hay loader, así que se marca de entrada
+  document.documentElement.classList.add("is-loaded");
+
+  // PORTÓN DE MAIL — esto NO es seguridad real. El sitio es 100% estático: no hay
+  // servidor que valide nada, esta lista queda visible en el JS compilado para
+  // cualquiera que abra las herramientas del navegador, y los links del menú siguen
+  // estando en el HTML. Es solo un filtro para el visitante curioso. La seguridad
+  // real para editar es el login de GitHub de Sveltia en /admin/ (ese sí es del
+  // lado del servidor).
+  const MAILS_PERMITIDOS = [
+    "marumungo@gmail.com",
+    "contact.deploystudio@gmail.com",
+    // FALTA: el mail del cliente (Belfast) — agregarlo acá apenas se tenga
+  ];
+
+  const STORAGE_KEY = "editor-mail-ok";
+
+  const gate = document.getElementById("editor-gate")!;
+  const content = document.getElementById("editor-content")!;
+  const form = document.getElementById("editor-gate-form") as HTMLFormElement;
+  const input = document.getElementById("editor-gate-email") as HTMLInputElement;
+  const error = document.getElementById("editor-gate-error")!;
+
+  function desbloquear() {
+    gate.classList.add("hidden");
+    content.classList.remove("hidden");
+  }
+
+  // si ya se ingresó un mail válido en este navegador, no se vuelve a pedir
+  let guardado: string | null = null;
+  try {
+    guardado = localStorage.getItem(STORAGE_KEY);
+  } catch {}
+  if (guardado && MAILS_PERMITIDOS.includes(guardado)) desbloquear();
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const mail = input.value.trim().toLowerCase();
+    if (MAILS_PERMITIDOS.includes(mail)) {
+      try {
+        localStorage.setItem(STORAGE_KEY, mail);
+      } catch {}
+      error.classList.add("hidden");
+      desbloquear();
+    } else {
+      error.classList.remove("hidden");
+    }
+  });
+</script>

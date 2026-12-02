@@ -1,44 +1,17 @@
 ---
 import Base from "../layouts/Base.astro";
 import { degular } from "../lib/degular";
+import { cfg } from "../lib/contenido";
 
-const pilares = [
-  {
-    nombre: "Misión",
-    texto:
-      "Construir y gestionar obras que respondan a cada proyecto, cuidando su ejecución y acompañando al cliente hasta la entrega.",
-  },
-  {
-    nombre: "Visión",
-    texto:
-      "Consolidar una forma de construir reconocida por la calidad del trabajo, la organización de la obra y las relaciones que construimos con nuestros clientes.",
-  },
-  {
-    nombre: "Confianza",
-    texto:
-      "Mantenemos una comunicación directa con el cliente y el estudio de arquitectura. Compartimos los avances y las decisiones de cada etapa para que sepan cómo sigue su obra.",
-  },
-  {
-    nombre: "Calidad",
-    texto:
-      "Cuidamos la elección de los materiales, su aplicación y la ejecución de los trabajos, desde la estructura hasta las terminaciones.",
-  },
-  {
-    nombre: "Compromiso",
-    texto:
-      "Nos involucramos en cada obra y damos seguimiento a los acuerdos, los tiempos y los trabajos hasta la entrega.",
-  },
-  {
-    nombre: "Innovación",
-    texto:
-      "Evaluamos materiales, sistemas y soluciones constructivas que puedan aportar al proyecto y mejorar su ejecución.",
-  },
-];
+// textos y pilares editables desde el panel (Nosotros)
+const portada = await cfg("nosotrosPortada");
+const somos = await cfg("nosotrosSomos");
+const { titulo: pilaresTitulo, pilares, enlace: pilaresEnlace } = await cfg("nosotrosPilares");
 ---
 
 <Base
-  title="Nosotros - Belfast CM"
-  description="Somos Belfast: construimos y gestionamos obras junto a propietarios y estudios de arquitectura, con más de 30 años en el rubro."
+  title={portada.tituloPagina}
+  description={portada.descripcion}
   path="/nosotros"
 >
   <!-- Isotipo (sin texto) que acompaña al cursor; solo con mouse -->
@@ -57,13 +30,13 @@ const pilares = [
      <div class="nos-head__inner">
       <!-- Degular con tildes dibujadas aparte (la demo no las trae); el nombre
            accesible va en aria-label -->
-      <h1 class="nos-title page-title caps" aria-label="Quiénes somos" data-reveal>
-        <span aria-hidden="true" set:html={degular("Quiénes somos")} />
+      <h1 class="nos-title page-title caps" aria-label={portada.titulo} data-reveal>
+        <span aria-hidden="true" set:html={degular(portada.titulo)} />
       </h1>
       <!-- botón como los demás (se tipea y va subrayado: type-links.js); baja a la
            sección de abajo -->
       <a class="link-arrow link-arrow--down nos-type nos-sub" href="#somos" data-reveal>
-        <span>Conocé cómo trabajamos</span>
+        <span>{portada.boton}</span>
         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
           <path d="M7 2v10M3 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3" />
         </svg>
@@ -73,10 +46,8 @@ const pilares = [
            de abajo y esto queda oculto). Es una copia visual: el texto que leen los
            lectores de pantalla es el de abajo. -->
       <div class="nos-head__somos" aria-hidden="true" data-reveal>
-        <p class="somos__name caps" set:html={degular("Somos Belfast.")} />
-        <p class="somos__lead page-lead">
-          Construimos y gestionamos obras junto a propietarios y estudios de arquitectura.
-        </p>
+        <p class="somos__name caps" set:html={degular(somos.nombre)} />
+        <p class="somos__lead page-lead">{somos.bajada}</p>
       </div>
      </div>
     </header>
@@ -86,25 +57,15 @@ const pilares = [
     <section class="somos-scene" id="somos" data-somos-scene aria-label="Somos Belfast">
       <div class="somos-stage">
         <div class="somos" data-somos>
-          <h2 class="somos__name caps" aria-label="Somos Belfast.">
-            <span aria-hidden="true" set:html={degular("Somos Belfast.")} />
+          <h2 class="somos__name caps" aria-label={somos.nombre}>
+            <span aria-hidden="true" set:html={degular(somos.nombre)} />
           </h2>
-          <p class="somos__lead page-lead">
-            Construimos y gestionamos obras junto a propietarios y estudios de arquitectura.
-          </p>
-          <p class="somos__fact caps" aria-label="Tenemos más de 30 años en el rubro.">
-            <span aria-hidden="true" set:html={degular("Tenemos más de 30 años en el rubro.")} />
+          <p class="somos__lead page-lead">{somos.bajada}</p>
+          <p class="somos__fact caps" aria-label={somos.cifra}>
+            <span aria-hidden="true" set:html={degular(somos.cifra)} />
           </p>
           <div class="somos__text">
-            <p class="page-text">
-              Nuestro trabajo está en la obra: en la coordinación del equipo, en el seguimiento de los
-              trabajos y en el cuidado de los detalles. Acompañamos cada etapa con criterio técnico y una
-              comunicación cercana con quienes nos eligen.
-            </p>
-            <p class="page-text">
-              Nos eligen por la calidad del trabajo, el cumplimiento de plazos, la cercanía en el trato y la
-              confianza que generamos.
-            </p>
+            {somos.parrafos.map((p) => <p class="page-text">{p.texto}</p>)}
           </div>
         </div>
       </div>
@@ -114,7 +75,7 @@ const pilares = [
          quedan todos en una lista. -->
     <section class="pilares" data-pilares style={`--n:${pilares.length}`} aria-labelledby="pilares-title">
       <div class="pilares__stage">
-        <h2 class="pilares__kicker page-lead" id="pilares-title">Nuestros pilares</h2>
+        <h2 class="pilares__kicker page-lead" id="pilares-title">{pilaresTitulo}</h2>
         <ol class="pilares__list">
           {
             pilares.map((p) => (
@@ -134,7 +95,7 @@ const pilares = [
     <section class="nos-cta">
       <!-- se tipea solo: lo hace type-links.js en todos los enlaces con flecha -->
       <a class="link-arrow nos-type" href="/como-trabajamos">
-        <span>Conocé cómo trabajamos</span>
+        <span>{pilaresEnlace}</span>
         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
           <path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.3" />
         </svg>

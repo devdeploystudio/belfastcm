@@ -1,0 +1,31 @@
+nombre: "Yacht 06"
+descripcion: "Obra proyectada por Patricia Giannini en el barrio Yacht y finalizada en 2024."
+ubicacion: "Barrio Yacht, Nordelta"
+anio: "2024"
+estado: finalizada
+estudio: "Patricia Giannini"
+trabajo: "Belfast CM"
+principal: "../../assets/obras/yacht-06/fachada.jpg"
+principalAlt: "Frente de la casa blanca con columnas, palmeras en macetas y cielo azul"
+galeria:
+  - tipo: foto
+    foto: "../../assets/obras/yacht-06/pileta.jpg"
+    alt: "Pileta junto a la casa blanca, vista desde el jardín"
+    forma: auto
+  - tipo: foto
+    foto: "../../assets/obras/yacht-06/fondo.jpg"
+    alt: "Contrafrente de la casa blanca con galería y jardín"
+    forma: auto
+  - tipo: foto
+    foto: "../../assets/obras/yacht-06/contrafrente.jpg"
+    alt: "Fondo de la casa con escalera de jardín y cielo azul"
+    forma: auto
+  - tipo: foto
+    foto: "../../assets/obras/yacht-06/frente.jpg"
+    alt: "Frente de la casa blanca con columnas, vista desde la calle"
+    forma: cuadrada
+  - tipo: foto
+    foto: "../../assets/obras/yacht-06/frente-2.jpg"
+    alt: "Entrada de la casa blanca con columnas y palmeras en macetas"
+    forma: auto
+orden: 2

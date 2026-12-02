@@ -1,0 +1,10 @@
+generalMenu:
+  inicio: "Inicio"
+  obras: "Obras"
+  queHacemos: "Qué hacemos"
+  comoTrabajamos: "Cómo trabajamos"
+  nosotros: "Nosotros"
+  preguntas: "Preguntas frecuentes"
+  contacto: "Contacto"
+  abrir: "Menú"
+  cerrar: "Cerrar"

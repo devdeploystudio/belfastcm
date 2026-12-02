@@ -1,0 +1,103 @@
+name: Optimizar imágenes subidas
+
+# Se dispara solo con cada push a main que toque src/assets/** (fotos) o
+# public/video/** (videos de las obras) - ya sea
+# desde el panel (Sveltia comitea directo a main vía la API de GitHub) o
+# desde un push normal de la agencia.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/assets/**"
+      - "public/video/**"
+
+# Sin esto, el GITHUB_TOKEN puede venir de solo lectura por default según
+# la configuración del repo/organización, y el "git push" del último paso
+# falla sin avisar mucho por qué. Lo declaramos acá explícito para no
+# depender de esa configuración externa.
+permissions:
+  contents: write
+
+# Evita que dos ejecuciones se pisen si llegan varios pushes seguidos
+# (ej. el cliente sube varias fotos en poco tiempo).
+concurrency:
+  group: optimize-images
+  cancel-in-progress: false
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    # El propio commit que hace este bot al final tiene "[skip ci]" en el
+    # mensaje - sin este check, el workflow se dispararía a sí mismo en
+    # loop cada vez que comitea un cambio.
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # historial completo: rename-uploads.mjs necesita poder comparar contra el commit anterior al push, sea cual sea
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar dependencias de los scripts
+        run: npm install sharp glob
+
+      - name: Renombrar y versionar reemplazos
+        run: node scripts/rename-uploads.mjs
+        env:
+          DIFF_BASE: ${{ github.event.before }}
+
+      - name: Comprimir imágenes
+        run: node scripts/compress-images.mjs
+        env:
+          DIFF_BASE: ${{ github.event.before }}
+
+      - name: Comprimir videos (public/video)
+        # Belfast es un Worker de Cloudflare: cualquier archivo de más de 25 MiB
+        # rompe el deploy entero, por eso este paso tiene techo de tamaño.
+        # ffmpeg/ffprobe ya vienen preinstalados en el runner ubuntu-latest
+        # de GitHub Actions - no hace falta instalarlos.
+        run: node scripts/compress-videos.mjs
+        env:
+          DIFF_BASE: ${{ github.event.before }}
+
+      # "Borrar media sin usar" (delete-orphaned-media.mjs) NO está activado a propósito:
+      # en Belfast hay fotos en src/assets que se usan desde el código y no desde el
+      # contenido del panel (video de portada, fotos de la home), y ese script las
+      # borraría. Activarlo recién con una lista de carpetas permitidas.
+
+      - name: Commitear cambios (si hubo)
+        run: |
+          git config user.name "deploy-bot"
+          git config user.email "bot@deploystudio.com.ar"
+          git add src/assets src/content public/video
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: optimizar y versionar imágenes subidas [skip ci]"
+            # Reintenta el push si "main" avanzó mientras corría este job
+            # (ej. alguien de la agencia pusheó al mismo tiempo que el
+            # cliente subía algo desde el panel) - sin esto, el commit del
+            # bot se pierde entero y hay que volver a correr el workflow a
+            # mano. Un conflicto real (mismo archivo, mismas líneas) corta
+            # acá con un error claro en vez de dejar el repo a medio
+            # rebasear.
+            for intento in 1 2 3 4 5; do
+              if git push; then
+                echo "Push del bot exitoso (intento $intento)."
+                break
+              fi
+              if [ "$intento" -eq 5 ]; then
+                echo "::error::No se pudo pushear el commit del bot después de 5 intentos."
+                exit 1
+              fi
+              echo "Push rechazado (probablemente alguien pusheó mientras corría este job) - reintentando ($intento/5)..."
+              git fetch origin main
+              if ! git rebase origin/main; then
+                echo "::error::Conflicto real al rebasar - no se puede resolver solo. Requiere revisión manual."
+                git rebase --abort
+                exit 1
+              fi
+            done
+          else
+            echo "Sin cambios para commitear."
+          fi

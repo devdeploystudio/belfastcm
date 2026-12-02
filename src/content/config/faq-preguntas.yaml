@@ -1,0 +1,17 @@
+faqPreguntas:
+  preguntas:
+    - pregunta: "¿Cómo puedo consultar por una obra?"
+      respuesta: "Escribinos por WhatsApp o completá el formulario. Contanos qué querés construir, dónde y si ya tenés un proyecto. Coordinamos una charla para conocerlo."
+      mostrarMapa: false
+    - pregunta: "¿Puedo trabajar con Belfast si ya tengo un arquitecto?"
+      respuesta: "Sí. Podemos trabajar junto a tu arquitecto o estudio y ocuparnos de la construcción. Revisamos el proyecto y definimos juntos cómo vamos a participar."
+      mostrarMapa: false
+    - pregunta: "¿Cómo se arma el presupuesto de mi obra?"
+      respuesta: "Revisamos los planos, los materiales y los trabajos previstos. Con esa información, elaboramos un presupuesto para tu obra."
+      mostrarMapa: false
+    - pregunta: "¿Cuánto tiempo lleva construir una obra?"
+      respuesta: "Depende de la superficie, el diseño y las características de la obra. Definimos las etapas y los plazos durante la planificación."
+      mostrarMapa: false
+    - pregunta: "¿Dónde queda nuestra oficina de Belfast?"
+      respuesta: "Nuestra oficina está en Del Portal, Local 10, Rincón de Milberg, Provincia de Buenos Aires. Podés escribirnos por WhatsApp o mail para coordinar una reunión."
+      mostrarMapa: true

@@ -1,0 +1,8 @@
+contactoFormulario:
+  foto: "../../assets/oficina-afuera.jpg"
+  fotoAlt: "Frente de la oficina de Belfast: edificio de piedra clara con una columna, puerta de madera y escalera de acceso"
+  boton: "Enviar consulta"
+  enviadoTitulo: "Recibimos tu consulta"
+  enviadoTexto: "Nos vamos a poner en contacto con vos para conversar sobre el proyecto."
+  etiquetaWhatsapp: "Escribinos por WhatsApp"
+  etiquetaCorreo: "Correo electrónico"

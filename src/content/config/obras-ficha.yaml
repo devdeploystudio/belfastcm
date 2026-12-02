@@ -1,0 +1,12 @@
+obrasFicha:
+  volver: "Todas las obras"
+  etiquetaUbicacion: "Ubicación"
+  etiquetaAnio: "Año"
+  etiquetaEstado: "Estado"
+  etiquetaEstudio: "Estudio de arquitectura"
+  etiquetaTrabajo: "Construcción y dirección"
+  estadoFinalizada: "Finalizada"
+  estadoEnProceso: "En proceso"
+  trabajoPorDefecto: "Belfast CM"
+  anterior: "Obra anterior"
+  siguiente: "Siguiente obra"

@@ -1,0 +1,635 @@
+backend:
+  name: github
+  repo: devdeploystudio/belfastcm
+  branch: main
+  # Proxy de login por GitHub OAuth (Cloudflare Worker sveltia-cms-auth). Es el
+  # mismo Worker que usan todos los sitios de Deploy: para que este sitio pueda
+  # entrar hay que sumar belfastcm.com y www.belfastcm.com a ALLOWED_DOMAINS de
+  # ese Worker (y "Promote version", ver la guía del panel).
+  base_url: https://sveltia-cms-auth.contact-deploystudio.workers.dev
+
+# Sveltia no usa `local_backend` (es de Decap): para probar en local se usa su
+# botón "Trabajar con un repositorio local" en la pantalla de login.
+
+# Fotos nuevas: van a src/assets (las procesa Astro). Cada campo de imagen
+# define su propia carpeta.
+media_folder: "src/assets"
+public_folder: "src/assets"
+
+# Sin vista previa al costado: el formulario ocupa todo el ancho.
+editor:
+  preview: false
+
+collections:
+  # ======================================================================
+  # 🏠 INICIO (en el orden en que se ve scrolleando la página)
+  # ======================================================================
+  - name: "inicio-portada"
+    label: "🏠 Inicio → Portada"
+    description: "El video de fondo y lo que se ve al entrar al sitio, sobre el video."
+    files:
+      - name: "inicio-portada"
+        label: "Portada"
+        file: "src/content/config/inicio-portada.yaml"
+        fields:
+          - label: "Portada"
+            name: "inicioPortada"
+            widget: "object"
+            fields:
+              - { label: "Video de fondo (computadora)", name: "videoH", widget: "file", media_folder: "/public/video", public_folder: "/video", hint: "Archivo .mp4 horizontal. Se comprime solo al subirlo. Conviene que dure entre 10 y 30 segundos." }
+              - { label: "Video de fondo (celular)", name: "videoV", widget: "file", required: false, media_folder: "/public/video", public_folder: "/video", hint: "Opcional: un video vertical para pantallas de celular. Si lo dejás vacío, en el celular se usa el horizontal." }
+              - { label: "Foto fija (computadora)", name: "posterH", widget: "image", media_folder: "/src/assets/hero", public_folder: "../../assets/hero", hint: "Una captura del video: se ve mientras carga y si el video no se reproduce. Conviene que sea horizontal." }
+              - { label: "Foto fija (celular)", name: "posterV", widget: "image", required: false, media_folder: "/src/assets/hero", public_folder: "../../assets/hero", hint: "Opcional: la captura vertical para el celular. Si la dejás vacía se usa la horizontal." }
+              - { label: "Ponerlo en blanco y negro y con filtro de grano", name: "filtro", widget: "boolean", default: true, required: false, hint: "Tildado (como está ahora): el video y las fotos fijas se ven en blanco y negro, con un poco de grano encima. Destildado: se ven tal cual los subiste. Los videos que hoy están cargados ya vienen en blanco y negro, así que para ver el color hay que subir uno a color." }
+              - { label: "Texto de la flecha para bajar", name: "scroll", widget: "string", hint: "La palabra que aparece abajo, sobre el video." }
+              - { label: "Título de la pestaña del navegador", name: "tituloPagina", widget: "string", hint: "Es lo que se ve en la pestaña y en Google." }
+              - { label: "Descripción para Google", name: "descripcion", widget: "text", hint: "Una o dos frases que aparecen debajo del título en los resultados de Google (hasta unos 155 caracteres)." }
+
+  - name: "inicio-slogan"
+    label: "🏠 Inicio → Slogan y fotos"
+    description: "Se pueden agregar, borrar y reordenar las fotos arrastrando. La frase y las fotos que van pasando al scrollear."
+    files:
+      - name: "inicio-slogan"
+        label: "Slogan y fotos"
+        file: "src/content/config/inicio-slogan.yaml"
+        fields:
+          - label: "Slogan"
+            name: "inicioSlogan"
+            widget: "object"
+            fields:
+              - { label: "Slogan, primer renglón", name: "linea1", widget: "string" }
+              - { label: "Slogan, segundo renglón", name: "linea2", widget: "string" }
+              - label: "Fotos que van pasando"
+                name: "fotos"
+                widget: "list"
+                hint: "Se pueden agregar, borrar y reordenar arrastrando. Conviene que sean verticales y que sean entre 6 y 10."
+                summary: "{{fields.alt}}"
+                fields:
+                  - { label: "Foto", name: "foto", widget: "image", media_folder: "/src/assets/inicio", public_folder: "../../assets/inicio" }
+                  - { label: "Descripción de la foto (para Google y lectores de pantalla)", name: "alt", widget: "string", required: false, hint: "Qué se ve en la foto, en pocas palabras (ej. \"Cocina con isla de madera\")." }
+              - { label: "Texto del enlace a las obras", name: "enlace", widget: "string" }
+
+  - name: "inicio-presentacion"
+    label: "🏠 Inicio → Presentación"
+    description: "El título, el texto y el botón que van después de las fotos."
+    files:
+      - name: "inicio-presentacion"
+        label: "Presentación"
+        file: "src/content/config/inicio-presentacion.yaml"
+        fields:
+          - label: "Presentación"
+            name: "inicioPresentacion"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Texto", name: "texto", widget: "text" }
+              - { label: "Texto del botón", name: "boton", widget: "string" }
+
+  - name: "inicio-obras"
+    label: "🏠 Inicio → Nuestras obras (título)"
+    description: "Elegí cuáles 6 obras se ven en la lista del inicio y en qué orden (se arrastran). Las obras se cargan en \"Obras → Lista de obras\"."
+    files:
+      - name: "inicio-obras"
+        label: "Título de la lista de obras"
+        file: "src/content/config/inicio-obras.yaml"
+        fields:
+          - label: "Lista de obras"
+            name: "inicioObras"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - label: "Obras que se muestran en el inicio"
+                name: "obrasInicio"
+                widget: "relation"
+                collection: "obras"
+                search_fields: ["nombre"]
+                display_fields: ["{{nombre}}"]
+                value_field: "{{slug}}"
+                multiple: true
+                required: false
+                max: 6
+                hint: "Elegí 6 obras y arrastralas para ordenarlas: se ven en el inicio en este orden. Si elegís menos de 6, se completa con las primeras de la lista de obras. Este campo es solo para ELEGIR entre las obras que ya existen: para agregar una nueva, hacelo desde \"Obras → Lista de obras\", no desde acá."
+
+  - name: "inicio-final"
+    label: "🏠 Inicio → Bloque final"
+    description: "El bloque con botón que cierra el inicio."
+    files:
+      - name: "inicio-final"
+        label: "Bloque final"
+        file: "src/content/config/inicio-final.yaml"
+        fields:
+          - label: "Bloque final"
+            name: "inicioFinal"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string", hint: "La palabra \"proyecto\" se resalta en itálica." }
+              - { label: "Texto", name: "texto", widget: "text" }
+              - { label: "Texto del botón", name: "boton", widget: "string" }
+
+  # ======================================================================
+  # 🏗️ OBRAS
+  # ======================================================================
+  - name: "obras-pagina"
+    label: "🏗️ Obras → Página \"Obras\""
+    description: "Los textos de la página que lista todas las obras."
+    files:
+      - name: "obras-pagina"
+        label: "Página \"Obras\""
+        file: "src/content/config/obras-pagina.yaml"
+        fields:
+          - label: "Página \"Obras\""
+            name: "obrasPagina"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Subtítulo", name: "subtitulo", widget: "string" }
+              - { label: "Texto", name: "texto", widget: "text" }
+              - { label: "Filtro: todas", name: "filtroTodas", widget: "string" }
+              - { label: "Filtro: finalizadas", name: "filtroFinalizadas", widget: "string" }
+              - { label: "Filtro: en proceso", name: "filtroEnProceso", widget: "string" }
+              - { label: "Texto del enlace de cada obra", name: "verObra", widget: "string", hint: "Aparece en cada obra de la lista (ej. \"Ver obra\")." }
+              - { label: "Aviso cuando no hay obras con ese estado", name: "vacio", widget: "string" }
+              - { label: "Título de la pestaña del navegador", name: "tituloPagina", widget: "string" }
+              - { label: "Descripción para Google", name: "descripcion", widget: "text" }
+
+  - name: "obras"
+    label: "🏗️ Obras → Lista de obras"
+    description: "Se pueden agregar, borrar y reordenar arrastrando en el listado. Aparecen en el inicio, en la página \"Obras\" y cada una tiene su propia página."
+    folder: "src/content/obras"
+    create: true
+    delete: true
+    extension: "yaml"
+    format: "yaml"
+    identifier_field: nombre
+    reorder: { key: orden }
+    sortable_fields:
+      fields: ["orden"]
+      default: { field: "orden", direction: "ascending" }
+    fields:
+      - { label: "Nombre de la obra", name: "nombre", widget: "string", hint: "Se muestra en mayúsculas, con letra grande. Se pueden usar tildes y ñ, pero no comillas ni símbolos raros." }
+      - { label: "Descripción", name: "descripcion", widget: "text", hint: "Una o dos frases, debajo del nombre en la página de la obra." }
+      - { label: "Ubicación", name: "ubicacion", widget: "string" }
+      - { label: "Año", name: "anio", widget: "string" }
+      - label: "Estado"
+        name: "estado"
+        widget: "select"
+        options:
+          - { label: "Finalizada", value: "finalizada" }
+          - { label: "En proceso", value: "en-proceso" }
+        hint: "También se usa para el filtro de la página \"Obras\"."
+      - { label: "Estudio de arquitectura", name: "estudio", widget: "string" }
+      - { label: "Construcción y dirección", name: "trabajo", widget: "string", required: false, hint: "Quién construyó y dirigió la obra. Si lo dejás vacío se usa el texto general (por defecto \"Belfast CM\")." }
+      - { label: "Foto principal", name: "principal", widget: "image", media_folder: "/src/assets/obras/{{slug}}", public_folder: "../../assets/obras/{{slug}}", hint: "La que se ve en la lista y arriba en la página de la obra. Conviene que sea vertical." }
+      - { label: "Descripción de la foto principal (para Google y lectores de pantalla)", name: "principalAlt", widget: "string", required: false, hint: "Qué se ve en la foto, en pocas palabras. Si lo dejás vacío se usa el nombre de la obra." }
+      - label: "Fotos y videos"
+        name: "galeria"
+        widget: "list"
+        typeKey: "tipo"
+        hint: "Se pueden agregar, borrar y reordenar arrastrando: fotos y videos van en la misma lista, en el orden que quieras. Los videos se ven sin sonido y en bucle; conviene que sean verticales y cortos (menos de 1 minuto)."
+        types:
+          - label: "Foto"
+            name: "foto"
+            widget: "object"
+            summary: "{{fields.alt}}"
+            fields:
+              - { label: "Foto", name: "foto", widget: "image", media_folder: "/src/assets/obras/{{slug}}", public_folder: "../../assets/obras/{{slug}}" }
+              - { label: "Descripción de la foto (para Google y lectores de pantalla)", name: "alt", widget: "string", required: false, hint: "Qué se ve en la foto, en pocas palabras. Si lo dejás vacío se usa el nombre de la obra." }
+              - label: "Forma en la página"
+                name: "forma"
+                widget: "select"
+                required: false
+                default: "auto"
+                options:
+                  - { label: "Automática (vertical u horizontal según la foto)", value: "auto" }
+                  - { label: "Cuadrada", value: "cuadrada" }
+                  - { label: "Apaisada suave", value: "apaisada" }
+                hint: "Cómo se recorta la foto en la galería. Ante la duda, dejá Automática."
+          - label: "Video"
+            name: "video"
+            widget: "object"
+            summary: "{{fields.alt}}"
+            fields:
+              - { label: "Video", name: "video", widget: "file", media_folder: "/public/video/obras", public_folder: "/video/obras", hint: "Archivo .mp4. Se comprime solo al subirlo." }
+              - { label: "Descripción del video (para Google y lectores de pantalla)", name: "alt", widget: "string", required: false, hint: "Qué se ve en el video, en pocas palabras. Si lo dejás vacío se usa el nombre de la obra." }
+      - { label: "Orden (no tocar, se arrastra en el listado)", name: "orden", widget: "hidden", default: 99 }
+
+  - name: "obras-final"
+    label: "🏗️ Obras → Bloque final"
+    description: "El bloque con botón que cierra la página Obras."
+    files:
+      - name: "obras-final"
+        label: "Bloque final"
+        file: "src/content/config/obras-final.yaml"
+        fields:
+          - label: "Bloque final"
+            name: "obrasFinal"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string", hint: "La palabra \"proyecto\" se resalta en itálica." }
+              - { label: "Texto", name: "texto", widget: "text" }
+              - { label: "Texto del botón", name: "boton", widget: "string" }
+
+  - name: "obras-ficha"
+    label: "🏗️ Obras → Textos de la página de cada obra"
+    description: "Los textos que se repiten en la página de TODAS las obras (las etiquetas de los datos y los botones de abajo)."
+    files:
+      - name: "obras-ficha"
+        label: "Página de cada obra"
+        file: "src/content/config/obras-ficha.yaml"
+        fields:
+          - label: "Página de cada obra"
+            name: "obrasFicha"
+            widget: "object"
+            fields:
+              - { label: "Texto del enlace para volver", name: "volver", widget: "string" }
+              - { label: "Etiqueta: ubicación", name: "etiquetaUbicacion", widget: "string" }
+              - { label: "Etiqueta: año", name: "etiquetaAnio", widget: "string" }
+              - { label: "Etiqueta: estado", name: "etiquetaEstado", widget: "string" }
+              - { label: "Etiqueta: estudio de arquitectura", name: "etiquetaEstudio", widget: "string" }
+              - { label: "Etiqueta: construcción y dirección", name: "etiquetaTrabajo", widget: "string" }
+              - { label: "Estado \"finalizada\"", name: "estadoFinalizada", widget: "string", hint: "Cómo se escribe en la obra terminada." }
+              - { label: "Estado \"en proceso\"", name: "estadoEnProceso", widget: "string", hint: "Cómo se escribe en la obra en construcción." }
+              - { label: "Construcción y dirección, si la obra no lo completa", name: "trabajoPorDefecto", widget: "string" }
+              - { label: "Texto para ir a la obra anterior", name: "anterior", widget: "string" }
+              - { label: "Texto para ir a la obra siguiente", name: "siguiente", widget: "string" }
+
+  - name: "obras-ficha-final"
+    label: "🏗️ Obras → Bloque final de cada obra"
+    description: "El bloque con botón que cierra la página de TODAS las obras."
+    files:
+      - name: "obras-ficha-final"
+        label: "Bloque final"
+        file: "src/content/config/obras-ficha-final.yaml"
+        fields:
+          - label: "Bloque final"
+            name: "obrasFichaFinal"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string", hint: "La palabra \"proyecto\" se resalta en itálica." }
+              - { label: "Texto", name: "texto", widget: "text" }
+              - { label: "Texto del botón", name: "boton", widget: "string" }
+
+  # ======================================================================
+  # 🧰 QUÉ HACEMOS
+  # ======================================================================
+  - name: "que-hacemos-presentacion"
+    label: "🧰 Qué hacemos → Presentación"
+    description: "El título y los textos de la primera pantalla."
+    files:
+      - name: "que-hacemos-presentacion"
+        label: "Presentación"
+        file: "src/content/config/que-hacemos-presentacion.yaml"
+        fields:
+          - label: "Presentación"
+            name: "queHacemosPresentacion"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string", hint: "Va en mayúsculas, con letra grande. Se pueden usar tildes, pero no comillas ni símbolos raros." }
+              - { label: "Bajada", name: "bajada", widget: "string" }
+              - { label: "Texto, primera parte", name: "intro", widget: "string", hint: "El texto se corta en dos para que la última parte baje junta al renglón de abajo." }
+              - { label: "Texto, parte final", name: "introFin", widget: "string", hint: "Esta parte siempre se mantiene unida en un solo renglón." }
+              - { label: "Título de la pestaña del navegador", name: "tituloPagina", widget: "string" }
+              - { label: "Descripción para Google", name: "descripcion", widget: "text" }
+
+  - name: "que-hacemos-servicios"
+    label: "🧰 Qué hacemos → Servicios"
+    description: "Siempre son 6 servicios: se pueden editar y reordenar arrastrando, pero no agregar ni borrar. Los servicios que se despliegan en la página."
+    files:
+      - name: "que-hacemos-servicios"
+        label: "Servicios"
+        file: "src/content/config/que-hacemos-servicios.yaml"
+        fields:
+          - label: "Servicios"
+            name: "queHacemosServicios"
+            widget: "object"
+            fields:
+              - label: "Servicios"
+                name: "servicios"
+                widget: "list"
+                min: 6
+                max: 6
+                hint: "Siempre son 6 servicios, para que la página quede equilibrada: se pueden editar y reordenar arrastrando, pero no agregar ni borrar. El número (01, 02...) se arma solo."
+                summary: "{{fields.titulo}}"
+                fields:
+                  - { label: "Título", name: "titulo", widget: "string", hint: "Va en mayúsculas, con letra grande. Se pueden usar tildes, pero no comillas ni símbolos raros." }
+                  - { label: "Texto", name: "texto", widget: "text" }
+                  - label: "Etiquetas"
+                    name: "etiquetas"
+                    widget: "list"
+                    required: false
+                    hint: "Opcional. Frases cortas que aparecen debajo del texto; se pueden agregar, borrar y reordenar arrastrando."
+                    summary: "{{fields.texto}}"
+                    fields:
+                      - { label: "Etiqueta", name: "texto", widget: "string" }
+
+  - name: "que-hacemos-final"
+    label: "🧰 Qué hacemos → Bloque final"
+    description: "El bloque con botón del final de la página y el aviso para seguir las redes, que aparece al llegar a este bloque."
+    files:
+      - name: "que-hacemos-final"
+        label: "Bloque final"
+        file: "src/content/config/que-hacemos-final.yaml"
+        fields:
+          - label: "Bloque final"
+            name: "queHacemosFinal"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string", hint: "La palabra \"proyecto\" se resalta en itálica." }
+              - { label: "Texto", name: "texto", widget: "text" }
+              - { label: "Texto del botón", name: "boton", widget: "string" }
+              - { label: "Aviso de redes: título", name: "popupEtiqueta", widget: "string", hint: "La tarjeta que aparece al llegar a este bloque, invitando a seguir las redes. Los enlaces se cargan en \"General → Datos de contacto y redes\"." }
+              - { label: "Aviso de redes: texto", name: "popupTexto", widget: "text" }
+              - { label: "Aviso de redes: palabra antes de los enlaces", name: "popupPie", widget: "string" }
+
+  # ======================================================================
+  # 🔨 CÓMO TRABAJAMOS
+  # ======================================================================
+  - name: "como-presentacion"
+    label: "🔨 Cómo trabajamos → Presentación"
+    description: "El título y la bajada de la primera pantalla."
+    files:
+      - name: "como-presentacion"
+        label: "Presentación"
+        file: "src/content/config/como-presentacion.yaml"
+        fields:
+          - label: "Presentación"
+            name: "comoPresentacion"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string", hint: "Va en mayúsculas, con letra grande, una palabra por renglón en celular. Se pueden usar tildes, pero no comillas ni símbolos raros." }
+              - { label: "Bajada", name: "bajada", widget: "text" }
+              - { label: "Título de la pestaña del navegador", name: "tituloPagina", widget: "string" }
+              - { label: "Descripción para Google", name: "descripcion", widget: "text" }
+
+  - name: "como-pasos"
+    label: "🔨 Cómo trabajamos → Pasos"
+    description: "Siempre son 4 pasos: se pueden editar y reordenar arrastrando, pero no agregar ni borrar. Las etapas de trabajo que entran de a una al scrollear."
+    files:
+      - name: "como-pasos"
+        label: "Pasos"
+        file: "src/content/config/como-pasos.yaml"
+        fields:
+          - label: "Pasos"
+            name: "comoPasos"
+            widget: "object"
+            fields:
+              - label: "Pasos"
+                name: "pasos"
+                widget: "list"
+                min: 4
+                max: 4
+                hint: "Siempre son 4 pasos, para que la página quede equilibrada: se pueden editar y reordenar arrastrando, pero no agregar ni borrar. El número (01, 02...) se arma solo."
+                summary: "{{fields.titulo}}"
+                fields:
+                  - { label: "Título", name: "titulo", widget: "string", hint: "Va en mayúsculas, con letra grande. Se pueden usar tildes, pero no comillas ni símbolos raros." }
+                  - { label: "Texto", name: "texto", widget: "text" }
+
+  - name: "como-final"
+    label: "🔨 Cómo trabajamos → Bloque final"
+    description: "El bloque con botón del final de la página."
+    files:
+      - name: "como-final"
+        label: "Bloque final"
+        file: "src/content/config/como-final.yaml"
+        fields:
+          - label: "Bloque final"
+            name: "comoFinal"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string", hint: "La palabra \"proyecto\" se resalta en itálica." }
+              - { label: "Texto", name: "texto", widget: "text" }
+              - { label: "Texto del botón", name: "boton", widget: "string" }
+
+  # ======================================================================
+  # 🏢 NOSOTROS
+  # ======================================================================
+  - name: "nosotros-portada"
+    label: "🏢 Nosotros → Portada"
+    description: "El título y el botón de la primera pantalla (sobre fondo amarillo)."
+    files:
+      - name: "nosotros-portada"
+        label: "Portada"
+        file: "src/content/config/nosotros-portada.yaml"
+        fields:
+          - label: "Portada"
+            name: "nosotrosPortada"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string", hint: "Va en mayúsculas, con letra grande. Se pueden usar tildes, pero no comillas ni símbolos raros." }
+              - { label: "Texto del botón", name: "boton", widget: "string", hint: "El botón que baja a la sección siguiente (solo se ve en computadora y tablet)." }
+              - { label: "Título de la pestaña del navegador", name: "tituloPagina", widget: "string" }
+              - { label: "Descripción para Google", name: "descripcion", widget: "text" }
+
+  - name: "nosotros-somos"
+    label: "🏢 Nosotros → Somos Belfast"
+    description: "El texto de presentación de la empresa."
+    files:
+      - name: "nosotros-somos"
+        label: "Somos Belfast"
+        file: "src/content/config/nosotros-somos.yaml"
+        fields:
+          - label: "Somos Belfast"
+            name: "nosotrosSomos"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "nombre", widget: "string", hint: "Va en mayúsculas, con letra grande. Se pueden usar tildes, pero no comillas ni símbolos raros." }
+              - { label: "Bajada", name: "bajada", widget: "string" }
+              - { label: "Frase destacada", name: "cifra", widget: "string", hint: "Va en mayúsculas, con letra grande." }
+              - label: "Párrafos"
+                name: "parrafos"
+                widget: "list"
+                hint: "Se pueden agregar, borrar y reordenar arrastrando."
+                summary: "{{fields.texto}}"
+                fields:
+                  - { label: "Párrafo", name: "texto", widget: "text" }
+
+  - name: "nosotros-pilares"
+    label: "🏢 Nosotros → Pilares"
+    description: "Se pueden agregar, borrar y reordenar arrastrando. Misión, visión y valores que se muestran de a uno al scrollear."
+    files:
+      - name: "nosotros-pilares"
+        label: "Pilares"
+        file: "src/content/config/nosotros-pilares.yaml"
+        fields:
+          - label: "Pilares"
+            name: "nosotrosPilares"
+            widget: "object"
+            fields:
+              - { label: "Título de la sección", name: "titulo", widget: "string" }
+              - label: "Pilares"
+                name: "pilares"
+                widget: "list"
+                hint: "Se pueden agregar, borrar y reordenar arrastrando. El número (01, 02...) se arma solo."
+                summary: "{{fields.nombre}}"
+                fields:
+                  - { label: "Nombre", name: "nombre", widget: "string", hint: "Va en mayúsculas, con letra grande. Se pueden usar tildes, pero no comillas ni símbolos raros." }
+                  - { label: "Texto", name: "texto", widget: "text" }
+              - { label: "Texto del enlace final", name: "enlace", widget: "string", hint: "El enlace que lleva a \"Cómo trabajamos\", al final de la página." }
+
+  # ======================================================================
+  # ❓ PREGUNTAS FRECUENTES
+  # ======================================================================
+  - name: "faq-textos"
+    label: "❓ Preguntas frecuentes → Textos"
+    description: "El título y los avisos de la página."
+    files:
+      - name: "faq-textos"
+        label: "Textos de la página"
+        file: "src/content/config/faq-textos.yaml"
+        fields:
+          - label: "Textos de la página"
+            name: "faqTextos"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string", hint: "Va en mayúsculas, con letra grande, una palabra por renglón. Se pueden usar tildes, pero no comillas ni símbolos raros." }
+              - { label: "Aviso para hacer clic en la pregunta", name: "aviso", widget: "string" }
+              - { label: "Texto del enlace al mapa", name: "mapa", widget: "string", hint: "Aparece en las preguntas donde se tilda \"Mostrar enlace al mapa\"." }
+              - { label: "Texto del botón para elegir otra pregunta", name: "elegirOtra", widget: "string" }
+              - { label: "Título de la pestaña del navegador", name: "tituloPagina", widget: "string" }
+              - { label: "Descripción para Google", name: "descripcion", widget: "text" }
+
+  - name: "faq-preguntas"
+    label: "❓ Preguntas frecuentes → Preguntas"
+    description: "Se pueden agregar, borrar y reordenar arrastrando. Las preguntas se muestran de a una."
+    files:
+      - name: "faq-preguntas"
+        label: "Preguntas"
+        file: "src/content/config/faq-preguntas.yaml"
+        fields:
+          - label: "Preguntas"
+            name: "faqPreguntas"
+            widget: "object"
+            fields:
+              - label: "Preguntas"
+                name: "preguntas"
+                widget: "list"
+                hint: "Se pueden agregar, borrar y reordenar arrastrando. El número (01, 02...) se arma solo."
+                summary: "{{fields.pregunta}}"
+                fields:
+                  - { label: "Pregunta", name: "pregunta", widget: "string", hint: "Conviene que sea corta (hasta unos 60 caracteres): se muestra en tres renglones y el sitio la reparte solo." }
+                  - { label: "Respuesta", name: "respuesta", widget: "text" }
+                  - { label: "Mostrar enlace al mapa", name: "mostrarMapa", widget: "boolean", default: false, required: false, hint: "Si lo tildás, debajo de la respuesta aparece el enlace para abrir la oficina en Google Maps." }
+
+  - name: "faq-final"
+    label: "❓ Preguntas frecuentes → Bloque final"
+    description: "El bloque con botón del final de la página."
+    files:
+      - name: "faq-final"
+        label: "Bloque final"
+        file: "src/content/config/faq-final.yaml"
+        fields:
+          - label: "Bloque final"
+            name: "faqFinal"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string", hint: "La palabra \"proyecto\" se resalta en itálica." }
+              - { label: "Texto", name: "texto", widget: "text" }
+              - { label: "Texto del botón", name: "boton", widget: "string" }
+
+  # ======================================================================
+  # ✉️ CONTACTO
+  # ======================================================================
+  - name: "contacto-portada"
+    label: "✉️ Contacto → Portada"
+    description: "El título y los textos de la primera pantalla."
+    files:
+      - name: "contacto-portada"
+        label: "Portada"
+        file: "src/content/config/contacto-portada.yaml"
+        fields:
+          - label: "Portada"
+            name: "contactoPortada"
+            widget: "object"
+            fields:
+              - { label: "Título, primer renglón", name: "linea1", widget: "string" }
+              - { label: "Título, segundo renglón", name: "linea2", widget: "string" }
+              - { label: "Bajada", name: "bajada", widget: "string" }
+              - { label: "Texto, primera parte", name: "intro", widget: "string", hint: "El texto se corta en dos para que la última parte baje junta al renglón de abajo." }
+              - { label: "Texto, parte final", name: "introFin", widget: "string", hint: "Esta parte siempre se mantiene unida en un solo renglón." }
+              - { label: "Título de la pestaña del navegador", name: "tituloPagina", widget: "string" }
+              - { label: "Descripción para Google", name: "descripcion", widget: "text" }
+
+  - name: "contacto-formulario"
+    label: "✉️ Contacto → Foto, formulario y datos"
+    description: "La foto de la oficina, el botón del formulario y el mensaje que se ve al enviarlo. El teléfono y el mail se cargan en \"General → Datos de contacto y redes\"."
+    files:
+      - name: "contacto-formulario"
+        label: "Foto, formulario y datos"
+        file: "src/content/config/contacto-formulario.yaml"
+        fields:
+          - label: "Foto, formulario y datos"
+            name: "contactoFormulario"
+            widget: "object"
+            fields:
+              - { label: "Foto de la oficina", name: "foto", widget: "image", media_folder: "/src/assets/contacto", public_folder: "../../assets/contacto", hint: "Se ve en gris y a color al pasar el mouse." }
+              - { label: "Descripción de la foto (para Google y lectores de pantalla)", name: "fotoAlt", widget: "string", required: false, hint: "Qué se ve en la foto, en pocas palabras." }
+              - { label: "Texto del botón de enviar", name: "boton", widget: "string" }
+              - { label: "Título del mensaje al enviar", name: "enviadoTitulo", widget: "string", hint: "Lo que se ve cuando la persona envía el formulario." }
+              - { label: "Texto del mensaje al enviar", name: "enviadoTexto", widget: "text" }
+              - { label: "Etiqueta del WhatsApp", name: "etiquetaWhatsapp", widget: "string", hint: "La frase que va arriba del número de teléfono." }
+              - { label: "Etiqueta del correo", name: "etiquetaCorreo", widget: "string", hint: "La frase que va arriba del mail." }
+
+  # ======================================================================
+  # ⚙️ GENERAL
+  # ======================================================================
+  - name: "general-menu"
+    label: "⚙️ General → Menú"
+    description: "Los nombres de las páginas en el menú de arriba."
+    files:
+      - name: "general-menu"
+        label: "Menú"
+        file: "src/content/config/general-menu.yaml"
+        fields:
+          - label: "Menú"
+            name: "generalMenu"
+            widget: "object"
+            fields:
+              - { label: "Inicio", name: "inicio", widget: "string" }
+              - { label: "Obras", name: "obras", widget: "string" }
+              - { label: "Qué hacemos", name: "queHacemos", widget: "string" }
+              - { label: "Cómo trabajamos", name: "comoTrabajamos", widget: "string" }
+              - { label: "Nosotros", name: "nosotros", widget: "string" }
+              - { label: "Preguntas frecuentes", name: "preguntas", widget: "string" }
+              - { label: "Contacto", name: "contacto", widget: "string" }
+              - { label: "Botón para abrir el menú (celular)", name: "abrir", widget: "string" }
+              - { label: "Botón para cerrar el menú (celular)", name: "cerrar", widget: "string" }
+
+  - name: "general-contacto"
+    label: "⚙️ General → Datos de contacto y redes"
+    description: "Teléfono, mail, dirección y redes. Se usan en Contacto, en el aviso de redes, en Preguntas frecuentes y en Google."
+    files:
+      - name: "general-contacto"
+        label: "Datos de contacto y redes"
+        file: "src/content/config/general-contacto.yaml"
+        fields:
+          - label: "Datos de contacto y redes"
+            name: "generalContacto"
+            widget: "object"
+            fields:
+              - { label: "Teléfono (como se ve en el sitio)", name: "telefono", widget: "string", hint: "Ej. +54 9 11 3049-8308" }
+              - { label: "Número de WhatsApp (solo números)", name: "whatsapp", widget: "string", hint: "Con el código del país, sin espacios ni signos. Ej. 5491130498308. El botón de WhatsApp abre este número." }
+              - { label: "Correo electrónico", name: "correo", widget: "string" }
+              - { label: "Dirección: calle y local", name: "calle", widget: "string" }
+              - { label: "Dirección: localidad", name: "localidad", widget: "string" }
+              - { label: "Dirección: provincia", name: "provincia", widget: "string" }
+              - { label: "Búsqueda para el mapa", name: "mapaBusqueda", widget: "string", hint: "Lo que Google Maps busca al tocar el enlace del mapa: conviene el nombre del negocio más la dirección." }
+              - { label: "Instagram (enlace completo)", name: "instagram", widget: "string" }
+              - { label: "LinkedIn (enlace completo)", name: "linkedin", widget: "string" }
+              - { label: "Facebook (enlace completo)", name: "facebook", widget: "string" }
+
+  - name: "general-404"
+    label: "⚙️ General → Página no encontrada"
+    description: "Lo que ve quien entra a una dirección que no existe."
+    files:
+      - name: "general-404"
+        label: "Página no encontrada"
+        file: "src/content/config/general-404.yaml"
+        fields:
+          - label: "Página no encontrada"
+            name: "general404"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string", hint: "Va en mayúsculas, con letra grande. Se pueden usar tildes, pero no comillas ni símbolos raros." }
+              - { label: "Texto del botón", name: "boton", widget: "string" }
+              - { label: "Título de la pestaña del navegador", name: "tituloPagina", widget: "string" }
+              - { label: "Descripción para Google", name: "descripcion", widget: "text" }

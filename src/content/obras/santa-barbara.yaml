@@ -1,0 +1,73 @@
+nombre: "Santa Bárbara"
+descripcion: "Obra proyectada por Etiqueta Arquitectura en Santa Bárbara y finalizada en 2026."
+ubicacion: "Santa Bárbara"
+anio: "2026"
+estado: finalizada
+estudio: "Etiqueta Arquitectura"
+trabajo: "Belfast CM"
+principal: "../../assets/obras/santa-barbara/frente.jpg"
+principalAlt: "Frente de la casa con muro de piedra y puerta de madera"
+galeria:
+  - tipo: foto
+    foto: "../../assets/obras/santa-barbara/cocina.jpg"
+    alt: "Cocina con muebles de madera y un arco de madera hacia el comedor"
+    forma: auto
+  - tipo: foto
+    foto: "../../assets/obras/santa-barbara/cocina-2.jpg"
+    alt: "Cocina con alacenas blancas, mesada de piedra y piso de piedra"
+    forma: cuadrada
+  - tipo: video
+    video: "/video/obras/santa-barbara-2.mp4"
+    alt: "Pasillo con placard blanco y piso de piedra"
+  - tipo: foto
+    foto: "../../assets/obras/santa-barbara/cocina-3.jpg"
+    alt: "Cocina con anafe, horno y respaldo de piedra clara"
+    forma: cuadrada
+  - tipo: foto
+    foto: "../../assets/obras/santa-barbara/cocina-4.jpg"
+    alt: "Isla de cocina de madera con arco de madera al fondo"
+    forma: cuadrada
+  - tipo: foto
+    foto: "../../assets/obras/santa-barbara/cocina-5.jpg"
+    alt: "Cocina con bacha doble, mesada de mármol y alacenas de madera"
+    forma: auto
+  - tipo: foto
+    foto: "../../assets/obras/santa-barbara/estar.jpg"
+    alt: "Living luminoso con sillón blanco, ventanal y cortinas"
+    forma: auto
+  - tipo: foto
+    foto: "../../assets/obras/santa-barbara/ventana.jpg"
+    alt: "Rincón con ventana de marco de madera, nicho y asiento corrido"
+    forma: cuadrada
+  - tipo: foto
+    foto: "../../assets/obras/santa-barbara/comedor.jpg"
+    alt: "Comedor con mesa, sillas y estantes en un nicho"
+    forma: apaisada
+  - tipo: foto
+    foto: "../../assets/obras/santa-barbara/detalle.jpg"
+    alt: "Cajón de cubiertos en un mueble blanco, con flores y un libro de cócteles"
+    forma: auto
+  - tipo: foto
+    foto: "../../assets/obras/santa-barbara/quincho.jpg"
+    alt: "Quincho con mesa larga, sillas y techo de cañas"
+    forma: apaisada
+  - tipo: foto
+    foto: "../../assets/obras/santa-barbara/0027.jpg"
+    alt: "Galería con techo de cañas, macetas con palmera y sombras sobre el piso de piedra"
+    forma: auto
+  - tipo: video
+    video: "/video/obras/santa-barbara-1.mp4"
+    alt: "Comedor con mesa larga, sillas y cortinas frente a la galería"
+  - tipo: foto
+    foto: "../../assets/obras/santa-barbara/bano.jpg"
+    alt: "Baño con mesada de piedra, espejo y artefactos negros"
+    forma: auto
+  - tipo: foto
+    foto: "../../assets/obras/santa-barbara/bano-2.jpg"
+    alt: "Baño con doble bacha de piedra, espejo con luz y cajonera"
+    forma: cuadrada
+  - tipo: foto
+    foto: "../../assets/obras/santa-barbara/bano-3.jpg"
+    alt: "Toilette con espejo orgánico, mesada de piedra y piso de venecitas"
+    forma: auto
+orden: 5

@@ -2,7 +2,12 @@
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Destello from "../components/Destello.astro";
-import oficinaAfuera from "../assets/oficina-afuera.jpg";
+import { cfg } from "../lib/contenido";
+
+// textos, foto y datos de contacto editables desde el panel (Contacto y General)
+const c = await cfg("contactoPortada");
+const f = await cfg("contactoFormulario");
+const contacto = await cfg("generalContacto");
 
 // Dónde se envía el formulario: URL de un servicio que reciba un POST con JSON
 // (nombre, email, telefono, ubicacion, mensaje) y lo mande a info@belfastcm.com.
@@ -11,37 +16,33 @@ import oficinaAfuera from "../assets/oficina-afuera.jpg";
 // WhatsApp y el mail como alternativa.
 const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
 
-const whatsapp = "https://wa.me/5491130498308";
-const telefono = "+54 9 11 3049-8308";
-const correo = "info@belfastcm.com";
+const whatsapp = `https://wa.me/${contacto.whatsapp}`;
+const telefono = contacto.telefono;
+const correo = contacto.correo;
 
-// La oficina vista desde afuera (la foto que mandó la clienta)
+// La oficina vista desde afuera
 const foto = {
-  src: oficinaAfuera,
-  alt: "Frente de la oficina de Belfast: edificio de piedra clara con una columna, puerta de madera y escalera de acceso",
+  src: f.foto,
+  alt: f.fotoAlt || "Foto de la oficina de Belfast",
 };
 ---
 
-<Base
-  title="Contacto - Belfast CM"
-  description="Contanos dónde sería la obra, si ya tenés planos y qué necesitás de nuestro equipo. Escribinos por WhatsApp o completá el formulario."
-  path="/contacto"
->
+<Base title={c.tituloPagina} description={c.descripcion} path="/contacto">
   <main class="contacto">
     <Destello />
     <!-- Primera pantalla: el título con su bajada -->
     <section class="ct-hero">
     <header class="ct-head">
       <h1 class="ct-title page-title" data-reveal>
-        <span class="ct-title__l">Contanos</span>
-        <span class="ct-title__l">tu proyecto</span>
+        <span class="ct-title__l">{c.linea1}</span>
+        <span class="ct-title__l">{c.linea2}</span>
       </h1>
     </header>
 
     <div class="ct-hero__text">
-      <p class="ct-lead page-lead" data-reveal>Si estás pensando en construir, conversemos.</p>
+      <p class="ct-lead page-lead" data-reveal>{c.bajada}</p>
       <p class="ct-intro page-text" data-reveal>
-        Contanos dónde sería la obra, si ya tenés planos <span class="ct-intro__fin">y qué necesitás de nuestro equipo.</span>
+        {c.intro} <span class="ct-intro__fin">{c.introFin}</span>
       </p>
     </div>
     </section>
@@ -116,7 +117,7 @@ const foto = {
 
           <div class="ct-actions">
             <button class="ct-submit" type="submit">
-              <span class="ct-submit__label">Enviar consulta</span>
+              <span class="ct-submit__label">{f.boton}</span>
               <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
                 <path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.3" />
               </svg>
@@ -128,15 +129,15 @@ const foto = {
         </form>
 
         <div class="ct-sent" role="status" tabindex="-1" hidden>
-          <h2 class="ct-sent__title page-lead">Recibimos tu consulta</h2>
-          <p class="page-text">Nos vamos a poner en contacto con vos para conversar sobre el proyecto.</p>
+          <h2 class="ct-sent__title page-lead">{f.enviadoTitulo}</h2>
+          <p class="page-text">{f.enviadoTexto}</p>
         </div>
 
       <!-- Otras formas de contacto: renglones como en la referencia, con la línea
            hasta el margen derecho -->
       <section class="ct-info" aria-label="Otras formas de contacto">
         <div class="ct-info__row">
-          <p class="ct-info__label">Escribinos por WhatsApp</p>
+          <p class="ct-info__label">{f.etiquetaWhatsapp}</p>
           <a class="ct-info__value" href={whatsapp} target="_blank" rel="noopener noreferrer">
             <span>{telefono}</span>
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
@@ -145,7 +146,7 @@ const foto = {
           </a>
         </div>
         <div class="ct-info__row">
-          <p class="ct-info__label">Correo electrónico</p>
+          <p class="ct-info__label">{f.etiquetaCorreo}</p>
           <a class="ct-info__value" href={`mailto:${correo}`}>
             <span>{correo}</span>
           </a>
@@ -381,7 +382,10 @@ const foto = {
   .ct-sent__title { margin: 0; color: var(--ink); }
 
   /* ---------- Otras formas de contacto ---------- */
-  .ct-info { border-bottom: 1px solid var(--grey-line); }
+  /* separado del formulario (el botón y el aviso de privacidad) en todos los anchos
+     donde van en columna; en la pantalla fija de escritorio lo pisa
+     `.contacto .ct-info` más arriba */
+  .ct-info { margin-top: 3.5rem; border-bottom: 1px solid var(--grey-line); }
   .ct-info__row {
     display: grid;
     grid-template-columns: 52% 1fr;
@@ -412,8 +416,6 @@ const foto = {
   .ct-info__value:focus-visible svg { transform: translate(2px, -2px); }
   @media (max-width: 699px) {
     .ct-info__row { grid-template-columns: 1fr; }
-    /* separado del formulario (el botón y el aviso de privacidad) */
-    .ct-info { margin-top: 3.5rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {

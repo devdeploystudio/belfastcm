@@ -1,15 +1,20 @@
 ---
-// Posición del logo tipográfico en el header: "left" | "center" | "right"
-const { logoPosition = "right", current = "/" } = Astro.props;
+import { cfg } from "../lib/contenido";
 
+// Posición del logo tipográfico en el header: "left" | "center" | "right"
+// sinLinks: barra solo con el logo, sin menú (la usa /editor)
+const { logoPosition = "right", current = "/", sinLinks = false } = Astro.props;
+
+// los nombres del menú se editan desde el panel (General → Menú)
+const m = await cfg("generalMenu");
 const links = [
-  { href: "/", label: "Inicio" },
-  { href: "/obras", label: "Obras" },
-  { href: "/que-hacemos", label: "Qué hacemos" },
-  { href: "/como-trabajamos", label: "Cómo trabajamos" },
-  { href: "/nosotros", label: "Nosotros" },
-  { href: "/preguntas-frecuentes", label: "Preguntas frecuentes" },
-  { href: "/contacto", label: "Contacto" },
+  { href: "/", label: m.inicio },
+  { href: "/obras", label: m.obras },
+  { href: "/que-hacemos", label: m.queHacemos },
+  { href: "/como-trabajamos", label: m.comoTrabajamos },
+  { href: "/nosotros", label: m.nosotros },
+  { href: "/preguntas-frecuentes", label: m.preguntas },
+  { href: "/contacto", label: m.contacto },
 ];
 const isCurrent = (href: string) => (href === "/" ? current === "/" : current.startsWith(href));
 ---
@@ -36,24 +41,28 @@ const isCurrent = (href: string) => (href === "/" ? current === "/" : current.st
     />
   </a>
 
-  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
-    <span class="menu-toggle__open">Menú</span>
-    <span class="menu-toggle__close">Cerrar</span>
-  </button>
+  {
+    !sinLinks && (
+      <>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+          <span class="menu-toggle__open">{m.abrir}</span>
+          <span class="menu-toggle__close">{m.cerrar}</span>
+        </button>
 
-  <nav class="site-nav" id="site-menu" aria-label="Principal">
-    <ul>
-      {
-        links.map((l) => (
-          <li>
-            <a href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>
-              {l.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
+        <nav class="site-nav" id="site-menu" aria-label="Principal">
+          <ul>
+            {links.map((l) => (
+              <li>
+                <a href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </>
+    )
+  }
 </header>
 
 <style is:global>

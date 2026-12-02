@@ -8,15 +8,21 @@ import ProyectoCta from "../components/ProyectoCta.astro";
 // Cuadro del video de obra (en blanco y negro): se ve de inmediato y de
 // respaldo cuando el video no se reproduce (reduced-motion, ahorro de datos).
 // Hay dos, igual que los videos: horizontal (desktop) y vertical (celular).
-import heroPoster from "../assets/hero/hero-poster.jpg";
-import heroPosterV from "../assets/hero/hero-poster-v.jpg";
+import { cfg } from "../lib/contenido";
 
-const posterH = await getImage({ src: heroPoster, width: 1280, format: "webp", quality: 82 });
-const posterV = await getImage({ src: heroPosterV, width: 720, format: "webp", quality: 82 });
-
-const title = "Belfast Construction Management";
-const description =
-  "Belfast Construction Management: construcción de casas en countries y obras para estudios de arquitectura.";
+// el video de fondo, sus fotos fijas, el texto "Scroll", el título y la descripción
+// se editan en el panel (Inicio → Portada). Sin versión vertical se usa la horizontal.
+const portada = await cfg("inicioPortada");
+const final = await cfg("inicioFinal");
+const posterH = await getImage({ src: portada.posterH, width: 1280, format: "webp", quality: 82 });
+const posterV = await getImage({ src: portada.posterV ?? portada.posterH, width: 720, format: "webp", quality: 82 });
+const videoH = portada.videoH;
+const videoV = portada.videoV || portada.videoH;
+// con el filtro tildado el video y las fotos fijas se ven en blanco y negro y con grano
+const filtro = portada.filtro;
+const contacto = await cfg("generalContacto");
+const title = portada.tituloPagina;
+const description = portada.descripcion;
 
 const organization = {
   "@context": "https://schema.org",
@@ -25,21 +31,17 @@ const organization = {
   image: "https://belfastcm.com/logo-og.png",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Del Portal, Local 10",
-    addressLocality: "Rincón de Milberg",
-    addressRegion: "Buenos Aires",
+    streetAddress: contacto.calle,
+    addressLocality: contacto.localidad,
+    addressRegion: contacto.provincia,
     addressCountry: "AR",
   },
   name: "Belfast Construction Management",
   url: "https://belfastcm.com/",
   logo: "https://belfastcm.com/logo-og.png",
-  telephone: "+5491130498308",
-  email: "info@belfastcm.com",
-  sameAs: [
-    "https://www.instagram.com/belfast_cm",
-    "https://www.facebook.com/BelfastCM/",
-    "https://www.linkedin.com/company/belfast-cm/",
-  ],
+  telephone: `+${contacto.whatsapp}`,
+  email: contacto.correo,
+  sameAs: [contacto.instagram, contacto.facebook, contacto.linkedin].filter(Boolean),
 };
 ---
 
@@ -49,7 +51,7 @@ const organization = {
   <main>
     <h1 class="sr-only">Belfast Construction Management</h1>
 
-    <section class="hero" data-hero aria-label="Inicio">
+    <section class:list={["hero", { "hero--filtro": filtro }]} data-hero aria-label="Inicio">
       <!-- en pantallas más altas que anchas (celular) va la portada vertical -->
       <picture>
         <source media="(max-aspect-ratio: 1/1)" srcset={posterV.src} />
@@ -72,15 +74,15 @@ const organization = {
         preload="none"
         aria-hidden="true"
         tabindex="-1"
-        data-src-h="/video/hero-h.mp4"
-        data-src-v="/video/hero-v.mp4"
+        data-src-h={videoH}
+        data-src-v={videoV}
       ></video>
       <div class="hero__shade" aria-hidden="true"></div>
       <!-- grano de película sobre el video: disimula la baja resolución del
            original y le da textura -->
-      <div class="hero__grain" aria-hidden="true"></div>
+      {filtro && <div class="hero__grain" aria-hidden="true" />}
       <a class="scroll-cue" href="#slogan">
-        <span class="scroll-cue__label">Scroll</span>
+        <span class="scroll-cue__label">{portada.scroll}</span>
         <span class="scroll-cue__line" aria-hidden="true"></span>
       </a>
     </section>
@@ -89,7 +91,7 @@ const organization = {
       <SloganSequence />
       <Intro />
       <ObrasLista />
-      <ProyectoCta />
+      <ProyectoCta title={final.titulo} text={final.texto} label={final.boton} />
     </div>
   </main>
 </Base>
@@ -112,6 +114,10 @@ const organization = {
     height: 100%;
     object-fit: cover;
   }
+  /* con el filtro tildado en el panel: blanco y negro (más el grano de abajo). Los
+     videos actuales ya vienen en grises; esto hace lo mismo con uno subido a color */
+  .hero--filtro .hero__img,
+  .hero--filtro .hero__video { filter: grayscale(1); }
   .hero__video {
     opacity: 0;
     transition: opacity 1s ease;

@@ -2,52 +2,27 @@
 import Base from "../layouts/Base.astro";
 import ProyectoCta from "../components/ProyectoCta.astro";
 import { degular } from "../lib/degular";
+import { cfg, repartir } from "../lib/contenido";
 
-// Enlace a Google Maps. Se busca por el NOMBRE del negocio más la dirección: así
-// Google abre directo la ficha "Belfast Construcciones CM" con el pin. Buscando
-// solo la dirección devolvía una lista de comercios de la zona y no marcaba
-// ninguno (había que apretar Enter y elegir).
-const consultaMapa = "Belfast Construcciones CM, Del Portal Local 10, Rincón de Milberg";
-const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(consultaMapa)}`;
+// textos y preguntas editables desde el panel (Preguntas frecuentes). Enlace a
+// Google Maps: se busca por el NOMBRE del negocio más la dirección (General →
+// Datos de contacto), así Google abre directo la ficha con el pin.
+const c = await cfg("faqTextos");
+const final = await cfg("faqFinal");
+const { preguntas } = await cfg("faqPreguntas");
+const contacto = await cfg("generalContacto");
+// el título va una palabra por renglón
+const palabrasTitulo = c.titulo.trim().split(/\s+/);
+const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contacto.mapaBusqueda)}`;
 
-const faqs = [
-  {
-    q: "¿Cómo puedo consultar por una obra?",
-    // los renglones del escenario: todas las preguntas van en 3, con los cortes
-    // a mano para que el marco de paréntesis no cambie nunca
-    lineas: ["¿Cómo puedo","consultar por","una obra?"],
-    a: "Escribinos por WhatsApp o completá el formulario. Contanos qué querés construir, dónde y si ya tenés un proyecto. Coordinamos una charla para conocerlo.",
-  },
-  {
-    q: "¿Puedo trabajar con Belfast si ya tengo un arquitecto?",
-    // los renglones del escenario: todas las preguntas van en 3, con los cortes
-    // a mano para que el marco de paréntesis no cambie nunca
-    lineas: ["¿Puedo trabajar con","Belfast si ya tengo","un arquitecto?"],
-    a: "Sí. Podemos trabajar junto a tu arquitecto o estudio y ocuparnos de la construcción. Revisamos el proyecto y definimos juntos cómo vamos a participar.",
-  },
-  {
-    q: "¿Cómo se arma el presupuesto de mi obra?",
-    // los renglones del escenario: todas las preguntas van en 3, con los cortes
-    // a mano para que el marco de paréntesis no cambie nunca
-    lineas: ["¿Cómo se arma","el presupuesto","de mi obra?"],
-    a: "Revisamos los planos, los materiales y los trabajos previstos. Con esa información, elaboramos un presupuesto para tu obra.",
-  },
-  {
-    q: "¿Cuánto tiempo lleva construir una obra?",
-    // los renglones del escenario: todas las preguntas van en 3, con los cortes
-    // a mano para que el marco de paréntesis no cambie nunca
-    lineas: ["¿Cuánto tiempo","lleva construir","una obra?"],
-    a: "Depende de la superficie, el diseño y las características de la obra. Definimos las etapas y los plazos durante la planificación.",
-  },
-  {
-    q: "¿Dónde queda nuestra oficina de Belfast?",
-    // los renglones del escenario: todas las preguntas van en 3, con los cortes
-    // a mano para que el marco de paréntesis no cambie nunca
-    lineas: ["¿Dónde queda","nuestra oficina","de Belfast?"],
-    a: "Nuestra oficina está en Del Portal, Local 10, Rincón de Milberg, Provincia de Buenos Aires. Podés escribirnos por WhatsApp o mail para coordinar una reunión.",
-    mapa: true,
-  },
-];
+// el escenario muestra cada pregunta en 3 renglones (el marco de paréntesis no
+// cambia de alto): se reparten solos, parejos
+const faqs = preguntas.map((p) => ({
+  q: p.pregunta,
+  lineas: repartir(p.pregunta, 3),
+  a: p.respuesta,
+  mapa: !!p.mostrarMapa,
+}));
 
 // Datos estructurados: las mismas preguntas y respuestas que se ven, en el
 // formato que leen los buscadores.
@@ -63,8 +38,8 @@ const preguntasLd = {
 ---
 
 <Base
-  title="Preguntas frecuentes - Belfast CM"
-  description="Cómo consultar por una obra, trabajar con Belfast si tenés arquitecto, cómo se arma el presupuesto, cuánto lleva construir y dónde queda la oficina."
+  title={c.tituloPagina}
+  description={c.descripcion}
   path="/preguntas-frecuentes"
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(preguntasLd)} />
@@ -74,10 +49,9 @@ const preguntasLd = {
          números). Al hacer clic en la pregunta se abre abajo, con su respuesta. -->
     <section class="faq-scene" data-faq style={`--n:${faqs.length}`} aria-label="Preguntas frecuentes">
       <div class="faq-stage">
-        <h1 class="faq-title caps" aria-label="Preguntas frecuentes">
+        <h1 class="faq-title caps" aria-label={c.titulo}>
           <span aria-hidden="true">
-            <span class="faq-title__w" set:html={degular("Preguntas")} />{" "}
-            <span class="faq-title__w" set:html={degular("frecuentes")} />
+            {palabrasTitulo.map((p, i, a) => <><span class="faq-title__w" set:html={degular(p)} />{i < a.length - 1 ? " " : ""}</>)}
           </span>
         </h1>
 
@@ -106,7 +80,7 @@ const preguntasLd = {
           <!-- el aviso y los números van fuera del flujo: así la pregunta y los
                paréntesis quedan centrados con el título -->
           <div class="faq-extra">
-          <p class="faq-hint" aria-hidden="true">Hacé clic en la pregunta para ver la respuesta</p>
+          <p class="faq-hint" aria-hidden="true">{c.aviso}</p>
 
           <div class="faq-nav" role="group" aria-label="Elegir pregunta" hidden>
             {
@@ -143,7 +117,7 @@ const preguntasLd = {
                 <p>{f.a}</p>
                 {f.mapa && (
                   <a class="link-arrow" href={mapa} target="_blank" rel="noopener noreferrer">
-                    <span>Ver en Google Maps</span>
+                    <span>{c.mapa}</span>
                     <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
                       <path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.3" />
                     </svg>
@@ -155,7 +129,7 @@ const preguntasLd = {
         }
       </ol>
       <button type="button" class="faq-answer__back" hidden>
-        <span>Elegir otra pregunta</span>
+        <span>{c.elegirOtra}</span>
         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
           <path d="M7 12V2M3 6l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.3" />
         </svg>
@@ -164,7 +138,7 @@ const preguntasLd = {
     </section>
   </main>
 
-  <ProyectoCta line={false} />
+  <ProyectoCta title={final.titulo} text={final.texto} label={final.boton} line={false} />
 </Base>
 
 <style is:global>

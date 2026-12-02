@@ -130,6 +130,13 @@ a:hover,
 a:focus-visible { border-color: var(--ink); }
 a:focus-visible { outline: 2px solid var(--yellow-03); outline-offset: 4px; }
 
+/* Sin recuadro de enfoque en todo el sitio (pedido de la clienta): ni el mostaza
+   ni el negro, en links, botones, campos y fotos. !important porque varias
+   páginas definen el suyo. Ojo: quien navega con el teclado deja de ver dónde
+   está parado; si algún día se quiere, devolver un indicador discreto acá. */
+*:focus,
+*:focus-visible { outline: none !important; }
+
 /* Tildes y ñ de Degular (la demo no las trae): la marca se dibuja sobre la
    letra base. Ver src/lib/degular.ts. */
 .dw { white-space: nowrap; }

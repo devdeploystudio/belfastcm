@@ -1,0 +1,31 @@
+queHacemosServicios:
+  servicios:
+    - titulo: "Planificación y presupuesto"
+      texto: "Estudiamos el proyecto y sus definiciones para establecer el alcance de los trabajos, los costos y las etapas de obra. Esa planificación nos permite anticipar las necesidades de la construcción y tomar decisiones junto al cliente."
+      etiquetas:
+        - texto: "Planificación del proyecto"
+        - texto: "Armado de presupuesto"
+        - texto: "Asesoría en materiales"
+    - titulo: "Construcción y ejecución"
+      texto: "Llevamos el proyecto a obra cuidando cada decisión de diseño. Trabajamos sobre la preparación de los materiales, los encuentros constructivos y las terminaciones, con seguimiento de la ejecución en cada etapa."
+      etiquetas: []
+    - titulo: "Gestión y coordinación"
+      texto: "Coordinamos al equipo, los proveedores y los materiales para que cada trabajo se realice en el momento que corresponde. Mantenemos una comunicación directa con el cliente y el estudio de arquitectura para resolver las definiciones que acompañan el avance de la obra."
+      etiquetas:
+        - texto: "Colaboración con estudios de arquitectura"
+        - texto: "Gestión de permisos y licencias"
+        - texto: "Coordinación de proveedores"
+    - titulo: "Supervisión y seguimiento"
+      texto: "Supervisamos los trabajos en obra y verificamos que se ejecuten de acuerdo con el proyecto. Compartimos los avances con el cliente y el estudio de arquitectura, y damos seguimiento a las definiciones pendientes para las próximas etapas."
+      etiquetas:
+        - texto: "Supervisión de obra"
+        - texto: "Inspección y control de calidad"
+    - titulo: "Diseño interior y paisajismo"
+      texto: "Integramos el diseño interior y los espacios exteriores al proyecto, coordinando materiales, equipamiento y vegetación con la arquitectura."
+      etiquetas:
+        - texto: "Diseño interior"
+        - texto: "Paisajismo"
+    - titulo: "Terminaciones y entrega"
+      texto: "Revisamos las terminaciones y el funcionamiento de las instalaciones. Coordinamos los ajustes finales y recorremos la obra con el cliente antes de la entrega."
+      etiquetas:
+        - texto: "Entrega llave en mano"

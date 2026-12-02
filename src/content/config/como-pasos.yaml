@@ -1,0 +1,10 @@
+comoPasos:
+  pasos:
+    - titulo: "Conocemos tu proyecto"
+      texto: "Conversamos sobre lo que querés construir, revisamos los planos y las primeras definiciones. Entendemos qué necesitás y cómo podemos trabajar juntos."
+    - titulo: "Organizamos la obra"
+      texto: "Definimos el alcance de los trabajos, el presupuesto y el cronograma. Organizamos al equipo y coordinamos las decisiones necesarias para comenzar."
+    - titulo: "Construimos y hacemos seguimiento"
+      texto: "Coordinamos los trabajos y supervisamos su ejecución. Compartimos los avances con vos y con el estudio de arquitectura para resolver las definiciones de cada etapa."
+    - titulo: "Revisamos y entregamos"
+      texto: "Revisamos las terminaciones y el funcionamiento de las instalaciones junto al estudio de arquitectura. Coordinamos los ajustes finales y la entrega de la obra con vos."

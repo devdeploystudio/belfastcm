@@ -1,10 +1,13 @@
 ---
 import { Image } from "astro:assets";
 import { fotos as photos } from "../data/obras.js";
+import { cfg } from "../lib/contenido";
 
-const slogan = "We portray what we aspire to see.";
-// siempre en dos renglones: "We portray what" / "we aspire to see."
-const sloganLines = ["We portray what", "we aspire to see."];
+// el slogan (dos renglones), el enlace y las fotos se editan en el panel
+// (Inicio → Slogan y fotos)
+const c = await cfg("inicioSlogan");
+const sloganLines = [c.linea1, c.linea2];
+const slogan = sloganLines.join(" ");
 
 // cada letra es un span numerado (los espacios no cuentan): al llegar al bloque
 // se van pintando de negro solas, una tras otra (CSS, con retardo por letra)
@@ -47,7 +50,7 @@ const lines = sloganLines.map((line) =>
     </ul>
 
     <a class="link-arrow seq__link" href="/obras">
-      <span>Explorá nuestras obras</span>
+      <span>{c.enlace}</span>
       <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
         <path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.3" />
       </svg>

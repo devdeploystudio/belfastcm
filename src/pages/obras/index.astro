@@ -3,26 +3,23 @@ import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import ProyectoCta from "../../components/ProyectoCta.astro";
 import { obras, ESTADOS } from "../../data/obras.js";
+import { cfg } from "../../lib/contenido";
 
+const c = await cfg("obrasPagina");
+const final = await cfg("obrasFinal");
 const filtros = [
-  { key: "todas", label: "Todas" },
-  { key: "finalizada", label: "Finalizadas" },
-  { key: "en-proceso", label: "En proceso" },
+  { key: "todas", label: c.filtroTodas },
+  { key: "finalizada", label: c.filtroFinalizadas },
+  { key: "en-proceso", label: c.filtroEnProceso },
 ];
 ---
 
-<Base
-  title="Obras - Belfast CM"
-  description="Una selección de obras terminadas y en construcción de Belfast Construction Management."
-  path="/obras"
->
+<Base title={c.tituloPagina} description={c.descripcion} path="/obras">
   <main class="obras-page">
     <header class="obras-page__head">
-      <h1 class="obras-page__title page-title" data-reveal>Nuestras obras</h1>
-      <p class="obras-page__kicker page-lead" data-reveal>Una selección de obras terminadas y en construcción</p>
-      <p class="obras-page__lead page-text" data-reveal>
-        Conocé los espacios, los detalles y el trabajo que hay detrás de cada proyecto.
-      </p>
+      <h1 class="obras-page__title page-title" data-reveal>{c.titulo}</h1>
+      <p class="obras-page__kicker page-lead" data-reveal>{c.subtitulo}</p>
+      <p class="obras-page__lead page-text" data-reveal>{c.texto}</p>
 
       <div class="obras-filter" role="group" aria-label="Filtrar obras por estado" data-reveal>
         {
@@ -63,7 +60,7 @@ const filtros = [
                 {o.ubicacion} · {o.anio} · {ESTADOS[o.estado]}
               </p>
               <a class="link-arrow" href={`/obras/${o.slug}`}>
-                <span>Ver obra</span>
+                <span>{c.verObra}</span>
                 <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
                   <path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.3" />
                 </svg>
@@ -76,10 +73,10 @@ const filtros = [
     </ul>
     </div>
     </div>
-    <p class="obras-empty" id="obras-empty" hidden>No hay obras con este estado.</p>
+    <p class="obras-empty" id="obras-empty" hidden>{c.vacio}</p>
   </main>
 
-  <ProyectoCta line={false} />
+  <ProyectoCta title={final.titulo} text={final.texto} label={final.boton} line={false} />
 </Base>
 
 <style is:global>

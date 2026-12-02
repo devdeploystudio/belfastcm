@@ -1,0 +1,16 @@
+nosotrosPilares:
+  titulo: "Nuestros pilares"
+  pilares:
+    - nombre: "Misión"
+      texto: "Construir y gestionar obras que respondan a cada proyecto, cuidando su ejecución y acompañando al cliente hasta la entrega."
+    - nombre: "Visión"
+      texto: "Consolidar una forma de construir reconocida por la calidad del trabajo, la organización de la obra y las relaciones que construimos con nuestros clientes."
+    - nombre: "Confianza"
+      texto: "Mantenemos una comunicación directa con el cliente y el estudio de arquitectura. Compartimos los avances y las decisiones de cada etapa para que sepan cómo sigue su obra."
+    - nombre: "Calidad"
+      texto: "Cuidamos la elección de los materiales, su aplicación y la ejecución de los trabajos, desde la estructura hasta las terminaciones."
+    - nombre: "Compromiso"
+      texto: "Nos involucramos en cada obra y damos seguimiento a los acuerdos, los tiempos y los trabajos hasta la entrega."
+    - nombre: "Innovación"
+      texto: "Evaluamos materiales, sistemas y soluciones constructivas que puedan aportar al proyecto y mejorar su ejecución."
+  enlace: "Conocé cómo trabajamos"

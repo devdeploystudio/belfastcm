@@ -11,20 +11,26 @@
 // Con mouse, el brillo del vidrio sigue al cursor. La composición flota despacio.
 import { Image } from "astro:assets";
 import { fotos } from "../data/obras.js";
+import { cfg } from "../lib/contenido";
+
+// los textos (Qué hacemos → Bloque final) y los links de las redes (General → Datos
+// de contacto y redes) se editan desde el panel
+const c = await cfg("queHacemosFinal");
+const contacto = await cfg("generalContacto");
 
 const {
   target = ".proyecto",
-  etiqueta = "Seguinos",
-  texto = "Seguinos en nuestras redes y mirá cómo avanzan nuestras obras.",
+  etiqueta = c.popupEtiqueta,
+  texto = c.popupTexto,
   fotoA = fotos[1],
   fotoB = fotos[4],
 } = Astro.props;
 
 const redes = [
-  { nombre: "Instagram", href: "https://www.instagram.com/belfast_cm" },
-  { nombre: "LinkedIn", href: "https://www.linkedin.com/company/belfast-cm/" },
-  { nombre: "Facebook", href: "https://www.facebook.com/BelfastCM/" },
-];
+  { nombre: "Instagram", href: contacto.instagram },
+  { nombre: "LinkedIn", href: contacto.linkedin },
+  { nombre: "Facebook", href: contacto.facebook },
+].filter((r) => r.href);
 ---
 
 <div class="redes" data-redes data-target={target} hidden>
@@ -52,7 +58,7 @@ const redes = [
       <p class="redes__etiqueta" id="redes-etiqueta">{etiqueta}</p>
       <p class="redes__texto" id="redes-texto">{texto}</p>
       <div class="redes__pie">
-        <span class="redes__pie-label">Redes:</span>
+        <span class="redes__pie-label">{c.popupPie}</span>
         <ul class="redes__lista">
           {
             redes.map((r) => (

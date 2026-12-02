@@ -1,16 +1,16 @@
 ---
+import { cfg } from "../lib/contenido";
+
+const c = await cfg("inicioPresentacion");
 ---
 
 <section class="intro" aria-labelledby="intro-title">
   <div class="intro__stage">
     <div class="intro__inner">
-      <h2 class="intro__title" id="intro-title">Construimos y gestionamos tu obra.</h2>
-      <p class="intro__text">
-        Nos ocupamos de la planificación, la construcción y el seguimiento de tu obra. Trabajamos junto
-        a propietarios y estudios de arquitectura, desde las primeras definiciones hasta la entrega.
-      </p>
+      <h2 class="intro__title" id="intro-title">{c.titulo}</h2>
+      <p class="intro__text">{c.texto}</p>
       <a class="link-arrow intro__cta" href="/contacto">
-        <span>Contanos tu proyecto</span>
+        <span>{c.boton}</span>
         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
           <path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.3" />
         </svg>

@@ -4,54 +4,18 @@ import ProyectoCta from "../components/ProyectoCta.astro";
 import Destello from "../components/Destello.astro";
 import PopupRedes from "../components/PopupRedes.astro";
 import { degular } from "../lib/degular";
+import { cfg } from "../lib/contenido";
 
-const servicios = [
-  {
-    titulo: "Planificación y presupuesto",
-    texto:
-      "Estudiamos el proyecto y sus definiciones para establecer el alcance de los trabajos, los costos y las etapas de obra. Esa planificación nos permite anticipar las necesidades de la construcción y tomar decisiones junto al cliente.",
-    etiquetas: ["Planificación del proyecto", "Armado de presupuesto", "Asesoría en materiales"],
-  },
-  {
-    titulo: "Construcción y ejecución",
-    texto:
-      "Llevamos el proyecto a obra cuidando cada decisión de diseño. Trabajamos sobre la preparación de los materiales, los encuentros constructivos y las terminaciones, con seguimiento de la ejecución en cada etapa.",
-    etiquetas: [],
-  },
-  {
-    titulo: "Gestión y coordinación",
-    texto:
-      "Coordinamos al equipo, los proveedores y los materiales para que cada trabajo se realice en el momento que corresponde. Mantenemos una comunicación directa con el cliente y el estudio de arquitectura para resolver las definiciones que acompañan el avance de la obra.",
-    etiquetas: [
-      "Colaboración con estudios de arquitectura",
-      "Gestión de permisos y licencias",
-      "Coordinación de proveedores",
-    ],
-  },
-  {
-    titulo: "Supervisión y seguimiento",
-    texto:
-      "Supervisamos los trabajos en obra y verificamos que se ejecuten de acuerdo con el proyecto. Compartimos los avances con el cliente y el estudio de arquitectura, y damos seguimiento a las definiciones pendientes para las próximas etapas.",
-    etiquetas: ["Supervisión de obra", "Inspección y control de calidad"],
-  },
-  {
-    titulo: "Diseño interior y paisajismo",
-    texto:
-      "Integramos el diseño interior y los espacios exteriores al proyecto, coordinando materiales, equipamiento y vegetación con la arquitectura.",
-    etiquetas: ["Diseño interior", "Paisajismo"],
-  },
-  {
-    titulo: "Terminaciones y entrega",
-    texto:
-      "Revisamos las terminaciones y el funcionamiento de las instalaciones. Coordinamos los ajustes finales y recorremos la obra con el cliente antes de la entrega.",
-    etiquetas: ["Entrega llave en mano"],
-  },
-];
+// textos y servicios editables desde el panel (Qué hacemos)
+const c = await cfg("queHacemosPresentacion");
+const { servicios: lista } = await cfg("queHacemosServicios");
+const final = await cfg("queHacemosFinal");
+const servicios = lista.map((s) => ({ ...s, etiquetas: (s.etiquetas ?? []).map((e) => e.texto) }));
 ---
 
 <Base
-  title="Qué hacemos - Belfast CM"
-  description="Planificación y presupuesto, construcción y ejecución, gestión y coordinación, supervisión, diseño interior y paisajismo, y entrega llave en mano."
+  title={c.tituloPagina}
+  description={c.descripcion}
   path="/que-hacemos"
 >
   <main class="hacemos-page">
@@ -62,12 +26,12 @@ const servicios = [
     <header class="hacemos-head">
       <!-- Degular con la tilde dibujada aparte (la demo no la trae); el nombre
            accesible va en aria-label para que se lea bien -->
-      <h1 class="hacemos-title page-title caps" aria-label="Qué hacemos" data-reveal>
-        <span aria-hidden="true" set:html={degular("Qué hacemos")} />
+      <h1 class="hacemos-title page-title caps" aria-label={c.titulo} data-reveal>
+        <span aria-hidden="true" set:html={degular(c.titulo)} />
       </h1>
-      <p class="hacemos-lead page-lead" data-reveal>Cada proyecto necesita una forma de trabajo propia.</p>
+      <p class="hacemos-lead page-lead" data-reveal>{c.bajada}</p>
       <p class="hacemos-intro page-text" data-reveal>
-        Definimos qué necesitás y organizamos la obra <span class="hacemos-intro__fin">en función de ese alcance.</span>
+        {c.intro} <span class="hacemos-intro__fin">{c.introFin}</span>
       </p>
     </header>
     </div>
@@ -117,9 +81,9 @@ const servicios = [
   </main>
 
   <ProyectoCta
-    title="¿Querés avanzar con tu proyecto?"
-    text="Nos integramos como equipo constructor y trabajamos junto a tu arquitecto o estudio. Coordinamos las decisiones técnicas y la ejecución para llevar a la realidad el diseño que desarrollaron."
-    label="Conversemos sobre tu obra"
+    title={final.titulo}
+    text={final.texto}
+    label={final.boton}
     line={false}
   />
 

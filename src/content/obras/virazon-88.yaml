@@ -1,0 +1,41 @@
+nombre: "Virazón 88"
+descripcion: "Proyecto de Pacífica Arquitectura en Virazón, actualmente en obra."
+ubicacion: "Virazón 88, Nordelta"
+anio: "2026"
+estado: en-proceso
+estudio: "Pacífica Arquitectura"
+trabajo: "Belfast CM"
+principal: "../../assets/obras/virazon-88/escalera.jpg"
+principalAlt: "Escalera de hormigón entre muros, en obra"
+galeria:
+  - tipo: foto
+    foto: "../../assets/obras/virazon-88/estructura.jpg"
+    alt: "Estructura de hormigón con instalaciones y escalera al fondo"
+    forma: auto
+  - tipo: video
+    video: "/video/obras/virazon-88-1.mp4"
+    alt: "Recorrido en video por la obra de Virazón 88"
+  - tipo: foto
+    foto: "../../assets/obras/virazon-88/escalera-2.jpg"
+    alt: "Escalera de hormigón con apoyo azul, en obra"
+    forma: cuadrada
+  - tipo: foto
+    foto: "../../assets/obras/virazon-88/pasillo.jpg"
+    alt: "Pasillo en obra con instalaciones en el cielorraso y vista al agua"
+    forma: auto
+  - tipo: video
+    video: "/video/obras/virazon-88-2.mp4"
+    alt: "Segundo recorrido en video por la obra de Virazón 88"
+  - tipo: foto
+    foto: "../../assets/obras/virazon-88/terraza.jpg"
+    alt: "Planta libre de hormigón con voladizo y cielo azul"
+    forma: apaisada
+  - tipo: foto
+    foto: "../../assets/obras/virazon-88/cielorraso.jpg"
+    alt: "Cielorraso de hormigón con instalaciones y estructura metálica"
+    forma: cuadrada
+  - tipo: foto
+    foto: "../../assets/obras/virazon-88/losa.jpg"
+    alt: "Armadura y encofrado de una losa de hormigón en obra"
+    forma: auto
+orden: 3

@@ -1,0 +1,9 @@
+inicioPortada:
+  videoH: "/video/hero-h.mp4"
+  videoV: "/video/hero-v.mp4"
+  posterH: "../../assets/hero/hero-poster.jpg"
+  posterV: "../../assets/hero/hero-poster-v.jpg"
+  tituloPagina: "Belfast Construction Management"
+  descripcion: "Belfast Construction Management: construcción de casas en countries y obras para estudios de arquitectura."
+  filtro: true
+  scroll: "Scroll"

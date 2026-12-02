@@ -1,0 +1,11 @@
+obrasPagina:
+  tituloPagina: "Obras - Belfast CM"
+  descripcion: "Una selección de obras terminadas y en construcción de Belfast Construction Management."
+  titulo: "Nuestras obras"
+  subtitulo: "Una selección de obras terminadas y en construcción"
+  texto: "Conocé los espacios, los detalles y el trabajo que hay detrás de cada proyecto."
+  filtroTodas: "Todas"
+  filtroFinalizadas: "Finalizadas"
+  filtroEnProceso: "En proceso"
+  vacio: "No hay obras con este estado."
+  verObra: "Ver obra"

@@ -1,23 +1,21 @@
 ---
 import Base from "../layouts/Base.astro";
 import { degular } from "../lib/degular";
+import { cfg } from "../lib/contenido";
+
+const c = await cfg("general404");
 ---
 
-<Base
-  title="Página no encontrada - Belfast CM"
-  description="Esta página no existe. Volvé al inicio de Belfast Construction Management."
-  path="/404"
-  noindex
->
+<Base title={c.tituloPagina} description={c.descripcion} path="/404" noindex>
   <main class="notfound">
     <!-- Degular bold como el resto de los títulos; la tilde va dibujada aparte
          (la demo no la trae) y el nombre accesible en aria-label -->
-    <h1 class="notfound__title page-title caps" aria-label="Esta página no existe">
-      <span aria-hidden="true" set:html={degular("Esta página no existe")} />
+    <h1 class="notfound__title page-title caps" aria-label={c.titulo}>
+      <span aria-hidden="true" set:html={degular(c.titulo)} />
     </h1>
     <!-- se tipea solo, con la flecha, como todos los enlaces (type-links.js) -->
     <a class="link-arrow notfound__back" href="/">
-      <span>Volver al inicio</span>
+      <span>{c.boton}</span>
       <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
         <path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.3" />
       </svg>

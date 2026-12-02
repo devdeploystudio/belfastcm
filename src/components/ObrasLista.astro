@@ -1,11 +1,22 @@
 ---
 import { Image } from "astro:assets";
-import { obras } from "../data/obras.js";
+import { obras as todas } from "../data/obras.js";
+import { cfg } from "../lib/contenido";
+
+const c = await cfg("inicioObras");
+
+// La lista del inicio muestra siempre 6 obras: las que se eligen en el panel (Inicio →
+// Nuestras obras), en ese orden. Si se eligieron menos de 6 (o alguna se borró), se
+// completa con las primeras de la lista de obras.
+const LIMITE = 6;
+const porId = new Map(todas.map((o) => [o.slug, o]));
+const obras = [...new Set((c.obrasInicio ?? []).map((id) => porId.get(id)).filter(Boolean))].slice(0, LIMITE);
+for (const o of todas) if (obras.length < LIMITE && !obras.includes(o)) obras.push(o);
 ---
 
 <section class="obras" aria-labelledby="obras-title">
   <div class="obras__stage">
-  <h2 class="obras__heading" id="obras-title">Nuestras obras</h2>
+  <h2 class="obras__heading" id="obras-title">{c.titulo}</h2>
 
   <div class="obras__list" data-obras>
     <ul class="obras__items">
