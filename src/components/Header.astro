@@ -103,7 +103,9 @@ const isCurrent = (href: string) => (href === "/" ? current === "/" : current.st
     pointer-events: auto;
     opacity: 0;
     transform-origin: 0 0;
-    will-change: transform;
+    /* sin will-change: transform: con eso el navegador dibuja el logo una sola vez en
+       su tamaño chico y después lo agranda con la transformación del hero (se ve
+       pixelado, sobre todo en pantallas Retina). Sin eso lo vuelve a dibujar nítido. */
   }
   .site-header[data-logo-pos="left"] .site-logo { order: 0; margin-left: 0; margin-right: auto; }
   .site-header[data-logo-pos="center"] .site-logo { margin-inline: auto; }

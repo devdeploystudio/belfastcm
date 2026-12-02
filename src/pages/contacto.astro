@@ -11,10 +11,13 @@ const contacto = await cfg("generalContacto");
 
 // Dónde se envía el formulario: URL de un servicio que reciba un POST con JSON
 // (nombre, email, telefono, ubicacion, mensaje) y lo mande a info@belfastcm.com.
-// Se define con la variable PUBLIC_CONTACT_ENDPOINT (ver .env.example). Mientras
-// no esté definida, el formulario valida pero avisa que no puede enviar y deja
-// WhatsApp y el mail como alternativa.
-const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
+// Es el Worker "formulario" de Deploy (Cloudflare), que manda el mail gratis. Elige
+// el destino según el origen del pedido, así que https://belfastcm.com tiene que
+// estar cargado en su variable SITIOS. Se puede cambiar con PUBLIC_CONTACT_ENDPOINT
+// (ver .env.example). Si el envío falla, el formulario deja WhatsApp y el mail
+// como alternativa.
+const endpoint =
+  import.meta.env.PUBLIC_CONTACT_ENDPOINT || "https://formulario.contact-deploystudio.workers.dev";
 
 const whatsapp = `https://wa.me/${contacto.whatsapp}`;
 const telefono = contacto.telefono;
@@ -108,7 +111,11 @@ const foto = {
           </div>
 
           <!-- trampa para bots: las personas no lo ven ni lo completan -->
-          <div class="ct-trap" aria-hidden="true">
+          <div
+            class="ct-trap"
+            aria-hidden="true"
+            style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;"
+          >
             <label for="ct-web">No completar este campo</label>
             <input id="ct-web" name="website" type="text" tabindex="-1" autocomplete="off" />
           </div>
