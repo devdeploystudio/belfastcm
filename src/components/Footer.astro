@@ -1,0 +1,25 @@
+---
+// Pie de página del sitio (fijo en el código, no se edita desde el panel). Lo usan
+// Base.astro y la página /editor.
+---
+
+<footer class="site-footer">
+  <p>Copyright © 2026 Belfast Construction Management - All Rights Reserved</p>
+  <p>Sitio realizado por <a href="https://deploystudio.com.ar/" target="_blank" rel="noopener noreferrer">/deploy_</a></p>
+</footer>
+
+<style is:global>
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding: 1.25rem var(--gutter);
+    font-size: 0.75rem;
+    color: #666; /* contraste suficiente para texto chico sobre blanco */
+  }
+  .site-footer p { margin: 0; }
+  .site-footer a { color: inherit; font-weight: 600; }
+  .site-footer a:hover,
+  .site-footer a:focus-visible { color: var(--ink); }
+</style>

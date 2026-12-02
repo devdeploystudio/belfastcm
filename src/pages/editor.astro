@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
 
 // Menú para llegar al panel real (Sveltia CMS, en /admin/). Cada link lleva
 // directo a esa colección puntual; si todavía no hay sesión, Sveltia pide el
@@ -108,16 +109,24 @@ const grupos = [
         </ul>
       </section>
     </main>
+    <Footer />
   </body>
 </html>
 
 <style is:global>
-  .editor { background: var(--bg); }
+  /* pantalla completa: el contenido va centrado en vertical entre la barra de arriba y
+     el pie; si es más alto que la pantalla (el menú de tarjetas), la página scrollea */
+  .editor { display: flex; flex-direction: column; min-height: 100svh; background: var(--bg); }
   /* todo centrado en la página; arriba deja lugar a la barra fija con el logo */
   .ed {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
     max-width: 72rem;
     margin: 0 auto;
-    padding: clamp(7rem, 14vw, 10rem) var(--gutter) 5rem;
+    padding: 6rem var(--gutter) 3rem; /* arriba deja lugar a la barra fija */
     text-align: center;
   }
   .ed__title {
