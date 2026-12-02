@@ -22,6 +22,31 @@ const ICONOS: Record<string, string> = {
   general: "M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4",
 };
 
+// Filtro por página: cada tarjeta pertenece a una página del sitio (se deduce del nombre de la colección)
+const FILTROS = [
+  { k: "todas", l: "Todas" },
+  { k: "inicio", l: "Inicio" },
+  { k: "obras", l: "Obras" },
+  { k: "que-hacemos", l: "Qué hacemos" },
+  { k: "como", l: "Cómo trabajamos" },
+  { k: "nosotros", l: "Nosotros" },
+  { k: "faq", l: "Preguntas frecuentes" },
+  { k: "contacto", l: "Contacto" },
+  { k: "general", l: "General" },
+];
+const paginaDe = (c: string) =>
+  c.startsWith("inicio") ? "inicio"
+  : c.startsWith("obras") ? "obras"
+  : c.startsWith("que-hacemos") ? "que-hacemos"
+  : c.startsWith("como") ? "como"
+  : c.startsWith("nosotros") ? "nosotros"
+  : c.startsWith("faq") ? "faq"
+  : c.startsWith("contacto") ? "contacto"
+  : "general";
+
+// Link del video tutorial (YouTube, Drive, etc.). Mientras esté vacío, el enlace no se muestra.
+const VIDEO_TUTORIAL = "https://deploystudio.com.ar/post-deploy/panel-edicion";
+
 const grupos = [
   { icono: "inicio", nombre: "Inicio → Portada", texto: "Video de fondo, texto de la flecha, título y descripción para Google", coleccion: "inicio-portada" },
   { icono: "inicio", nombre: "Inicio → Slogan y fotos", texto: "La frase y las fotos que van pasando", coleccion: "inicio-slogan" },
@@ -81,6 +106,8 @@ const grupos = [
       </section>
 
       <section id="editor-content" class="ed__content hidden">
+        <!-- columna izquierda: queda fija mientras se scrollea -->
+        <div class="ed__side">
         <h1 class="ed__title">Editor del sitio</h1>
         <p class="ed__lead">Elegí qué querés cambiar. Los bloques están en el mismo orden en que se ven en el sitio.</p>
 
@@ -89,12 +116,34 @@ const grupos = [
           un minuto, con el mail que prefieras. Una vez creada, nos avisás cuál es y nosotros le damos acceso al sitio. Desde
           ese momento tenés que ingresar siempre con esa misma cuenta: es lo que garantiza que solo las personas autorizadas
           puedan cambiar el contenido y que nadie más pueda entrar.
+          {
+            VIDEO_TUTORIAL && (
+              <a class="link-arrow ed__video" href={VIDEO_TUTORIAL} target="_blank" rel="noopener noreferrer">
+                <span>Mirá el video tutorial</span>
+                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                  <path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.3" />
+                </svg>
+              </a>
+            )
+          }
         </div>
 
-        <ul class="ed__grid">
+        <!-- filtro: muestra solo las tarjetas de la página elegida -->
+        <div class="ed__filtros" role="group" aria-label="Filtrar por página">
+          {
+            FILTROS.map((x) => (
+              <button type="button" class="ed__filtro" data-filtro={x.k} aria-pressed={x.k === "todas" ? "true" : "false"}>
+                {x.l}
+              </button>
+            ))
+          }
+        </div>
+        </div>
+
+        <ul class="ed__grid" id="ed-grid">
           {
             grupos.map((g) => (
-              <li>
+              <li data-pagina={paginaDe(g.coleccion)}>
                 <a class="ed__card" href={`/admin/#/collections/${g.coleccion}`}>
                   <svg class="ed__card-icon" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
                     <path d={ICONOS[g.icono]} />
@@ -124,7 +173,7 @@ const grupos = [
     flex-direction: column;
     justify-content: center;
     width: 100%;
-    max-width: 72rem;
+    max-width: 86rem;
     margin: 0 auto;
     padding: 6rem var(--gutter) 3rem; /* arriba deja lugar a la barra fija */
     text-align: center;
@@ -165,9 +214,8 @@ const grupos = [
   .ed__form button:focus-visible { outline: 2px solid var(--yellow-03); outline-offset: 4px; }
   .ed__error { margin: 0; color: #b3261e; font-size: 0.9rem; }
   .ed__login {
-    margin: 0 auto 2.5rem;
+    margin: 0;
     padding: 1.25rem 1.5rem;
-    max-width: 52rem;
     font-size: 0.95rem;
     line-height: var(--lh-text);
     color: var(--grey-dark);
@@ -175,7 +223,7 @@ const grupos = [
   }
   .ed__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
     gap: 1rem;
     margin: 0;
     padding: 0;
@@ -206,6 +254,51 @@ const grupos = [
   .ed__card-nombre { font-weight: 600; line-height: 1.25; }
   .ed__card-texto { font-size: 0.9rem; line-height: 1.4; color: var(--grey-dark); flex: 1; }
   .ed__card-ir { margin-top: 0.5rem; font-size: 0.85rem; color: var(--grey-mid); }
+  /* con el mail ya ingresado: arriba el título y la explicación (centrados) y debajo,
+     todas las tarjetas */
+  .ed__content { padding-top: 2.5rem; }
+  .ed__content .ed__card { align-items: flex-start; text-align: left; }
+  .ed__side { margin-bottom: clamp(2.5rem, 6vw, 4rem); text-align: center; }
+  .ed__side .ed__lead { margin: 0 auto 1.75rem; }
+  .ed__side .ed__login { max-width: 46rem; margin: 0 auto; }
+  .ed__video { display: flex; width: fit-content; margin: 1rem auto 0; }
+  /* en pantallas grandes, siempre 6 tarjetas por fila (24 = 4 filas completas) */
+  @media (min-width: 1200px) {
+    .ed__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  }
+  /* filtro por página */
+  /* siempre en una sola línea; si la pantalla es angosta, se desliza hacia el costado */
+  .ed__filtros {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: safe center;
+    gap: 0 1.5rem;
+    margin: 2rem 0 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .ed__filtros::-webkit-scrollbar { display: none; }
+  .ed__filtro {
+    flex: none;
+    white-space: nowrap;
+    padding: 0.35rem 0;
+    font: inherit;
+    font-size: var(--fs-small);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--grey-mid);
+    background: none;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .ed__filtro:hover,
+  .ed__filtro[aria-pressed="true"] { color: var(--ink); }
+  .ed__filtro[aria-pressed="true"] { border-bottom-color: var(--ink); }
+  /* con una página elegida hay pocas tarjetas: se centran en vez de quedar pegadas a la izquierda */
+  .ed__grid.is-filtrado { display: flex; flex-wrap: wrap; justify-content: center; }
+  .ed__grid.is-filtrado > li { width: min(14rem, 100%); }
   .hidden { display: none !important; }
 </style>
 
@@ -245,6 +338,19 @@ const grupos = [
     guardado = localStorage.getItem(STORAGE_KEY);
   } catch {}
   if (guardado && MAILS_PERMITIDOS.includes(guardado)) desbloquear();
+
+  // Filtro por página: muestra solo las tarjetas de la página elegida
+  const botones = Array.from(document.querySelectorAll<HTMLButtonElement>(".ed__filtro"));
+  const lista = document.getElementById("ed-grid")!;
+  const tarjetas = Array.from(lista.querySelectorAll<HTMLElement>("li"));
+  botones.forEach((b) =>
+    b.addEventListener("click", () => {
+      const k = b.dataset.filtro!;
+      botones.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      lista.classList.toggle("is-filtrado", k !== "todas");
+      tarjetas.forEach((li) => (li.hidden = k !== "todas" && li.dataset.pagina !== k));
+    }),
+  );
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
