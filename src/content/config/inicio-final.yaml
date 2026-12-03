@@ -1,4 +1,6 @@
 inicioFinal:
-  titulo: "¿Tenés un proyecto en mente?"
-  texto: "Contanos qué querés construir y en qué etapa estás. Conversemos sobre cómo podemos trabajar juntos."
-  boton: "Consultar por mi proyecto"
+  titulo: ¿Tenés un proyecto en mente?
+  texto: |-
+    Contanos qué querés construir y en qué etapa estás. 
+    Conversemos sobre cómo podemos trabajar juntos.
+  boton: Consultar por mi proyecto
