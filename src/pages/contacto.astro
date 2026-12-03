@@ -58,6 +58,7 @@ const foto = {
     <div class="ct-main">
       <figure class="ct-photo">
         <Image
+          class={f.fotoBn ? "is-bn" : undefined}
           src={foto.src}
           alt={foto.alt}
           widths={[640, 960, 1280]}
@@ -208,24 +209,22 @@ const foto = {
     gap: clamp(2.5rem, 6vw, 4rem);
     margin-bottom: clamp(3rem, 6vw, 5rem);
   }
-  /* la foto va en gris y se ve en color al pasar el mouse (como en todo el
-     sitio); PROVISORIA */
+  /* la foto va a color; con "en blanco y negro" tildado en el panel se ve en
+     gris y a color al pasar el mouse. PROVISORIA */
   .ct-photo { margin: 0; overflow: hidden; background: var(--ink); }
   .ct-photo img {
     width: 100%;
     height: auto;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    filter: var(--foto-bn);
     transition: filter 0.4s ease, scale 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
+  .ct-photo img.is-bn { filter: var(--foto-bn); }
   /* el zoom va con la propiedad "scale" (no "transform"): la animación de
      scroll de abajo usa transform y se pisarían */
   @media (hover: hover) and (pointer: fine) {
-    .ct-photo:hover img {
-      filter: var(--foto-color);
-      scale: 1.04;
-    }
+    .ct-photo:hover img { scale: 1.04; }
+    .ct-photo:hover img.is-bn { filter: var(--foto-color); }
   }
   /* en celular la foto va más baja para que el formulario aparezca antes */
   @media (max-width: 899px) { .ct-photo img { aspect-ratio: 16 / 10; } }

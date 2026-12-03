@@ -62,10 +62,11 @@ collections:
               - label: "Fotos que van pasando"
                 name: "fotos"
                 widget: "list"
-                hint: "Se pueden agregar, borrar y reordenar arrastrando. Conviene que sean verticales y que sean entre 6 y 10."
+                hint: "Se pueden agregar, borrar y reordenar arrastrando. Conviene que sean verticales y que sean entre 6 y 10. La segunda y la quinta también aparecen en el aviso de redes de \"Qué hacemos\"."
                 summary: "{{fields.alt}}"
                 fields:
                   - { label: "Foto", name: "foto", widget: "image", media_folder: "/src/assets/inicio", public_folder: "../../assets/inicio" }
+                  - { label: "En blanco y negro", name: "bn", widget: "boolean", default: true, required: false, hint: "Tildado: se ve en blanco y negro y pasa a color al pasarle el mouse. Destildado: a color." }
                   - { label: "Descripción de la foto (para Google y lectores de pantalla)", name: "alt", widget: "string", required: false, hint: "Qué se ve en la foto, en pocas palabras (ej. \"Cocina con isla de madera\")." }
               - { label: "Texto del enlace a las obras", name: "enlace", widget: "string" }
 
@@ -123,7 +124,7 @@ collections:
             widget: "object"
             fields:
               - { label: "Título", name: "titulo", widget: "string", hint: "La palabra \"proyecto\" se resalta en itálica." }
-              - { label: "Texto", name: "texto", widget: "text" }
+              - { label: "Texto", name: "texto", widget: "text", hint: "Con Enter pasás al renglón de abajo, y así se ve en la web." }
               - { label: "Texto del botón", name: "boton", widget: "string" }
 
   # ======================================================================
@@ -180,6 +181,8 @@ collections:
       - { label: "Estudio de arquitectura", name: "estudio", widget: "string" }
       - { label: "Construcción y dirección", name: "trabajo", widget: "string", required: false, hint: "Quién construyó y dirigió la obra. Si lo dejás vacío se usa el texto general (por defecto \"Belfast CM\")." }
       - { label: "Foto principal", name: "principal", widget: "image", media_folder: "/src/assets/obras/{{slug}}", public_folder: "../../assets/obras/{{slug}}", hint: "La que se ve en la lista y arriba en la página de la obra. Conviene que sea vertical." }
+      - { label: "Foto principal en blanco y negro en las listas", name: "principalBn", widget: "boolean", default: true, required: false, hint: "La lista del inicio y la página Obras. Tildado: en blanco y negro (en la página Obras pasa a color con el mouse). Destildado: a color." }
+      - { label: "Foto principal en blanco y negro en la página de la obra", name: "principalBnFicha", widget: "boolean", default: false, required: false, hint: "Tildado: se ve en blanco y negro y pasa a color al pasarle el mouse. Destildado: a color." }
       - { label: "Descripción de la foto principal (para Google y lectores de pantalla)", name: "principalAlt", widget: "string", required: false, hint: "Qué se ve en la foto, en pocas palabras. Si lo dejás vacío se usa el nombre de la obra." }
       - label: "Fotos y videos"
         name: "galeria"
@@ -193,6 +196,7 @@ collections:
             summary: "{{fields.alt}}"
             fields:
               - { label: "Foto", name: "foto", widget: "image", media_folder: "/src/assets/obras/{{slug}}", public_folder: "../../assets/obras/{{slug}}" }
+              - { label: "En blanco y negro", name: "bn", widget: "boolean", default: false, required: false, hint: "Tildado: se ve en blanco y negro y pasa a color al pasarle el mouse. Destildado: a color." }
               - { label: "Descripción de la foto (para Google y lectores de pantalla)", name: "alt", widget: "string", required: false, hint: "Qué se ve en la foto, en pocas palabras. Si lo dejás vacío se usa el nombre de la obra." }
               - label: "Forma en la página"
                 name: "forma"
@@ -210,6 +214,7 @@ collections:
             summary: "{{fields.alt}}"
             fields:
               - { label: "Video", name: "video", widget: "file", media_folder: "/public/video/obras", public_folder: "/video/obras", hint: "Archivo .mp4. Se comprime solo al subirlo." }
+              - { label: "En blanco y negro", name: "bn", widget: "boolean", default: false, required: false, hint: "Tildado: se ve en blanco y negro y pasa a color al pasarle el mouse. Destildado: a color." }
               - { label: "Descripción del video (para Google y lectores de pantalla)", name: "alt", widget: "string", required: false, hint: "Qué se ve en el video, en pocas palabras. Si lo dejás vacío se usa el nombre de la obra." }
       - { label: "Orden (no tocar, se arrastra en el listado)", name: "orden", widget: "hidden", default: 99 }
 
@@ -226,7 +231,7 @@ collections:
             widget: "object"
             fields:
               - { label: "Título", name: "titulo", widget: "string", hint: "La palabra \"proyecto\" se resalta en itálica." }
-              - { label: "Texto", name: "texto", widget: "text" }
+              - { label: "Texto", name: "texto", widget: "text", hint: "Con Enter pasás al renglón de abajo, y así se ve en la web." }
               - { label: "Texto del botón", name: "boton", widget: "string" }
 
   - name: "obras-ficha"
@@ -266,7 +271,7 @@ collections:
             widget: "object"
             fields:
               - { label: "Título", name: "titulo", widget: "string", hint: "La palabra \"proyecto\" se resalta en itálica." }
-              - { label: "Texto", name: "texto", widget: "text" }
+              - { label: "Texto", name: "texto", widget: "text", hint: "Con Enter pasás al renglón de abajo, y así se ve en la web." }
               - { label: "Texto del botón", name: "boton", widget: "string" }
 
   # ======================================================================
@@ -335,7 +340,7 @@ collections:
             widget: "object"
             fields:
               - { label: "Título", name: "titulo", widget: "string", hint: "La palabra \"proyecto\" se resalta en itálica." }
-              - { label: "Texto", name: "texto", widget: "text" }
+              - { label: "Texto", name: "texto", widget: "text", hint: "Con Enter pasás al renglón de abajo, y así se ve en la web." }
               - { label: "Texto del botón", name: "boton", widget: "string" }
               - { label: "Aviso de redes: título", name: "popupEtiqueta", widget: "string", hint: "La tarjeta que aparece al llegar a este bloque, invitando a seguir las redes. Los enlaces se cargan en \"General → Datos de contacto y redes\"." }
               - { label: "Aviso de redes: texto", name: "popupTexto", widget: "text" }
@@ -397,7 +402,7 @@ collections:
             widget: "object"
             fields:
               - { label: "Título", name: "titulo", widget: "string", hint: "La palabra \"proyecto\" se resalta en itálica." }
-              - { label: "Texto", name: "texto", widget: "text" }
+              - { label: "Texto", name: "texto", widget: "text", hint: "Con Enter pasás al renglón de abajo, y así se ve en la web." }
               - { label: "Texto del botón", name: "boton", widget: "string" }
 
   # ======================================================================
@@ -523,7 +528,7 @@ collections:
             widget: "object"
             fields:
               - { label: "Título", name: "titulo", widget: "string", hint: "La palabra \"proyecto\" se resalta en itálica." }
-              - { label: "Texto", name: "texto", widget: "text" }
+              - { label: "Texto", name: "texto", widget: "text", hint: "Con Enter pasás al renglón de abajo, y así se ve en la web." }
               - { label: "Texto del botón", name: "boton", widget: "string" }
 
   # ======================================================================
@@ -561,7 +566,8 @@ collections:
             name: "contactoFormulario"
             widget: "object"
             fields:
-              - { label: "Foto de la oficina", name: "foto", widget: "image", media_folder: "/src/assets/contacto", public_folder: "../../assets/contacto", hint: "Se ve en gris y a color al pasar el mouse." }
+              - { label: "Foto de la oficina", name: "foto", widget: "image", media_folder: "/src/assets/contacto", public_folder: "../../assets/contacto", hint: "La foto que va al lado del formulario." }
+              - { label: "Foto en blanco y negro", name: "fotoBn", widget: "boolean", default: false, required: false, hint: "Tildado: se ve en blanco y negro y pasa a color al pasarle el mouse. Destildado: a color." }
               - { label: "Descripción de la foto (para Google y lectores de pantalla)", name: "fotoAlt", widget: "string", required: false, hint: "Qué se ve en la foto, en pocas palabras." }
               - { label: "Texto del botón de enviar", name: "boton", widget: "string" }
               - { label: "Título del mensaje al enviar", name: "enviadoTitulo", widget: "string", hint: "Lo que se ve cuando la persona envía el formulario." }

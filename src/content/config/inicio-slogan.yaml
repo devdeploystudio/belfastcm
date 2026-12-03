@@ -4,18 +4,26 @@ inicioSlogan:
   enlace: "Explorá nuestras obras"
   fotos:
     - foto: "../../assets/obras/santa-barbara/cocina.jpg"
+      bn: true
       alt: "Cocina con muebles de madera y un arco de madera hacia el comedor"
     - foto: "../../assets/obras/puertos-del-lago/entrada.jpg"
+      bn: true
       alt: "Entrada con puerta de madera, espejo redondo y una planta"
     - foto: "../../assets/obras/yacht-06/fachada.jpg"
+      bn: true
       alt: "Frente de la casa blanca con columnas, palmeras en macetas y cielo azul"
     - foto: "../../assets/obras/puertos-del-lago/living.jpg"
+      bn: true
       alt: "Living con sillones blancos, mesa ratona de madera y biblioteca negra"
     - foto: "../../assets/obras/santa-barbara/estar.jpg"
+      bn: true
       alt: "Living luminoso con sillón blanco, ventanal y cortinas"
     - foto: "../../assets/obras/virazon-88/escalera.jpg"
+      bn: true
       alt: "Escalera de hormigón entre muros, en obra"
     - foto: "../../assets/obras/puentes-258/cielo.jpg"
+      bn: true
       alt: "Estructura de hormigón y columna de ladrillo contra un cielo con nubes"
     - foto: "../../assets/obras/santa-barbara/comedor.jpg"
+      bn: true
       alt: "Comedor con mesa, sillas y estantes en un nicho"

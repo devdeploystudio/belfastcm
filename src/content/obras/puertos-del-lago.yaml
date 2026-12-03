@@ -6,29 +6,37 @@ estado: finalizada
 estudio: "APA"
 trabajo: "Belfast CM"
 principal: "../../assets/obras/puertos-del-lago/entrada.jpg"
+principalBn: true
+principalBnFicha: false
 principalAlt: "Entrada con puerta de madera, espejo redondo y una planta"
 galeria:
   - tipo: foto
+    bn: false
     foto: "../../assets/obras/puertos-del-lago/living.jpg"
     alt: "Living con sillones blancos, mesa ratona de madera y biblioteca negra"
     forma: auto
   - tipo: foto
+    bn: false
     foto: "../../assets/obras/puertos-del-lago/cocina.jpg"
     alt: "Cocina con isla de mármol, alacenas blancas y comedor al fondo"
     forma: auto
   - tipo: foto
+    bn: false
     foto: "../../assets/obras/puertos-del-lago/galeria.jpg"
     alt: "Galería con cocina exterior negra, cielorraso de madera y banquetas"
     forma: auto
   - tipo: foto
+    bn: false
     foto: "../../assets/obras/puertos-del-lago/comedor.jpg"
     alt: "Comedor con mesa redonda blanca, sillas de madera y paja, y un florero"
     forma: cuadrada
   - tipo: foto
+    bn: false
     foto: "../../assets/obras/puertos-del-lago/playroom.jpg"
     alt: "Playroom con estantería de madera y un ventanal con carpintería negra"
     forma: auto
   - tipo: foto
+    bn: false
     foto: "../../assets/obras/puertos-del-lago/cuarto.jpg"
     alt: "Dormitorio principal con cama blanca y almohadones verdes"
     forma: auto

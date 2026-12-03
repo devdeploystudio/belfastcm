@@ -70,6 +70,7 @@ const datos = [
 
       <figure class="obra-page__hero" data-reveal>
         <Image
+          class={obra.bnFicha ? "is-bn" : undefined}
           src={obra.src}
           alt={obra.alt}
           widths={[800, 1200, 1600]}
@@ -85,10 +86,11 @@ const datos = [
 
     <ul class="obra-galeria">
       {
-        obra.galeria.map((f: { src?: ImageMetadata; video?: string; alt: string; forma?: string }) => (
+        obra.galeria.map((f: { src?: ImageMetadata; video?: string; alt: string; forma?: string; bn: boolean }) => (
           <li data-reveal>
             {f.video ? (
               <video
+                class={f.bn ? "is-bn" : undefined}
                 src={f.video}
                 aria-label={f.alt}
                 autoplay
@@ -101,6 +103,7 @@ const datos = [
               />
             ) : (
             <Image
+              class={f.bn ? "is-bn" : undefined}
               src={f.src!}
               alt={f.alt}
               data-orient={f.forma ?? (f.src!.height > f.src!.width ? "v" : "h")}
@@ -208,10 +211,10 @@ const datos = [
     height: auto;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: filter 0.4s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  /* en la ficha de la obra las fotos y los videos van siempre a color; con el
-     mouse encima se agrandan un poco (solo con mouse real: en touch el :hover
+  /* en la ficha de la obra las fotos y los videos van a color, salvo los que
+     tengan "En blanco y negro" tildado en el panel; con el mouse encima se agrandan un poco (solo con mouse real: en touch el :hover
      queda pegado) */
   @media (hover: hover) and (pointer: fine) {
     .obra-page__hero:hover img { transform: scale(1.04); }
@@ -235,7 +238,15 @@ const datos = [
     /* cada foto con su forma: las verticales no se recortan a horizontal */
     aspect-ratio: 3 / 2;
     object-fit: cover;
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: filter 0.4s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .obra-page__hero img.is-bn,
+  .obra-galeria img.is-bn,
+  .obra-galeria video.is-bn { filter: var(--foto-bn); }
+  @media (hover: hover) and (pointer: fine) {
+    .obra-page__hero:hover img.is-bn,
+    .obra-galeria li:hover img.is-bn,
+    .obra-galeria li:hover video.is-bn { filter: var(--foto-color); }
   }
   .obra-galeria img[data-orient="c"] { aspect-ratio: 1 / 1; }
   .obra-galeria img[data-orient="m"] { aspect-ratio: 4 / 3; }

@@ -35,6 +35,7 @@ const lines = sloganLines.map((line) =>
         photos.map((p) => (
           <li class="seq__card">
             <Image
+              class={p.bn ? "is-bn" : undefined}
               src={p.src}
               alt={p.alt}
               widths={[360, 640, 900]}
@@ -133,16 +134,15 @@ const lines = sloganLines.map((line) =>
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: var(--foto-bn);
     transition: filter 0.35s ease, transform 0.35s ease;
   }
+  /* "En blanco y negro" tildado en el panel */
+  .seq__card img.is-bn { filter: var(--foto-bn); }
   /* solo con mouse real: en touch el :hover queda "pegado" en la última
      foto tocada */
   @media (hover: hover) and (pointer: fine) {
-    .seq__card img:hover {
-      filter: var(--foto-color);
-      transform: scale(1.04);
-    }
+    .seq__card img:hover { transform: scale(1.04); }
+    .seq__card img.is-bn:hover { filter: var(--foto-color); }
   }
 
   .seq__link { align-self: flex-start; }

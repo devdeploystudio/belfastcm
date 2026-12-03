@@ -35,7 +35,7 @@ for (const o of todas) if (obras.length < LIMITE && !obras.includes(o)) obras.pu
       {
         obras.map((o) => (
           <Image
-            class="obras__img"
+            class={o.bn ? "obras__img is-bn" : "obras__img"}
             src={o.src}
             alt=""
             widths={[320, 480, 640]}
@@ -131,7 +131,6 @@ for (const o of todas) if (obras.length < LIMITE && !obras.includes(o)) obras.pu
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: var(--foto-bn);
     /* las fotos forman una tira vertical dentro de la ventana: la activa en
        0, las de obras anteriores arriba y las siguientes abajo. Al pasar de
        una obra a otra la tira corre y la foto nueva entra desde el lado por
@@ -139,6 +138,7 @@ for (const o of todas) if (obras.length < LIMITE && !obras.includes(o)) obras.pu
     transform: translateY(100%);
     transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
   }
+  .obras__img.is-bn { filter: var(--foto-bn); }
   .obras__img.is-above { transform: translateY(-100%); }
   .obras__img.is-active { transform: none; }
   /* las fotos que no participan del cambio se reubican sin animar */

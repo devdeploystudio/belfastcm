@@ -6,35 +6,45 @@ estado: en-proceso
 estudio: "Lucio Gernaert"
 trabajo: "Belfast CM"
 principal: "../../assets/obras/puentes-258/ventana.jpg"
+principalBn: true
+principalBnFicha: false
 principalAlt: "Pasillo de obra entre paredes de ladrillo, con una ventana al cielo"
 galeria:
   - tipo: foto
+    bn: false
     foto: "../../assets/obras/puentes-258/ambiente.jpg"
     alt: "Ambiente en obra con paredes de ladrillo hueco y puntales"
     forma: auto
   - tipo: video
+    bn: false
     video: "/video/obras/puentes-258-1.mp4"
     alt: "Recorrido en video por la obra de Puentes 258"
   - tipo: foto
+    bn: false
     foto: "../../assets/obras/puentes-258/cielo.jpg"
     alt: "Estructura de hormigón y columna de ladrillo contra un cielo con nubes"
     forma: apaisada
   - tipo: foto
+    bn: false
     foto: "../../assets/obras/puentes-258/escalera.jpg"
     alt: "Pasillo de obra con escalera de hormigón al fondo"
     forma: cuadrada
   - tipo: video
+    bn: false
     video: "/video/obras/puentes-258-2.mp4"
     alt: "Segundo recorrido en video por la obra de Puentes 258"
   - tipo: foto
+    bn: false
     foto: "../../assets/obras/puentes-258/losa.jpg"
     alt: "Ambiente en obra con muro de hormigón y un montículo de arena"
     forma: auto
   - tipo: foto
+    bn: false
     foto: "../../assets/obras/puentes-258/pared.jpg"
     alt: "Pared de ladrillo hueco con un caño y una escalera de madera"
     forma: cuadrada
   - tipo: foto
+    bn: false
     foto: "../../assets/obras/puentes-258/puntales.jpg"
     alt: "Puntales metálicos y encofrado en una planta en obra"
     forma: apaisada

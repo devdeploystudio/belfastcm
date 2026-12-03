@@ -22,8 +22,9 @@ const {
   target = ".proyecto",
   etiqueta = c.popupEtiqueta,
   texto = c.popupTexto,
-  fotoA = fotos[1],
-  fotoB = fotos[4],
+  // si quedan pocas fotos en el slogan, se repite la primera en vez de romper
+  fotoA = fotos[1] ?? fotos[0],
+  fotoB = fotos[4] ?? fotos[0],
 } = Astro.props;
 
 const redes = [
@@ -37,10 +38,10 @@ const redes = [
   <div class="redes__wrap">
     <!-- los dos primeros escalones (solo desktop) -->
     <div class="redes__foto redes__foto--a" aria-hidden="true">
-      <Image src={fotoA.src} alt="" widths={[320, 480, 640]} sizes="224px" format="webp" quality={85} loading="lazy" fetchpriority="low" decoding="async" />
+      <Image class={fotoA.bn ? "is-bn" : undefined} src={fotoA.src} alt="" widths={[320, 480, 640]} sizes="224px" format="webp" quality={85} loading="lazy" fetchpriority="low" decoding="async" />
     </div>
     <div class="redes__foto redes__foto--b" aria-hidden="true">
-      <Image src={fotoB.src} alt="" widths={[320, 480, 640]} sizes="224px" format="webp" quality={85} loading="lazy" fetchpriority="low" decoding="async" />
+      <Image class={fotoB.bn ? "is-bn" : undefined} src={fotoB.src} alt="" widths={[320, 480, 640]} sizes="224px" format="webp" quality={85} loading="lazy" fetchpriority="low" decoding="async" />
     </div>
     <div
       class="redes__card"
@@ -287,9 +288,9 @@ const redes = [
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: var(--foto-bn);
       transition: filter 0.45s ease;
     }
+    .redes__foto img.is-bn { filter: var(--foto-bn); }
   }
 
   /* Con mouse, cada escalón "sube" al pasarle por encima (la propiedad
@@ -310,7 +311,7 @@ const redes = [
       translate: 0 -14px;
       box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 34px 70px rgba(0, 0, 0, 0.26);
     }
-    .redes.is-open .redes__foto:hover img { filter: var(--foto-color); }
+    .redes.is-open .redes__foto:hover img.is-bn { filter: var(--foto-color); }
     .redes.is-open .redes__card:hover {
       translate: 0 -10px;
       box-shadow:

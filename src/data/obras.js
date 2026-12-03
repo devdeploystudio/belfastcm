@@ -22,6 +22,7 @@ const FORMAS = { cuadrada: "c", apaisada: "m" };
 export const fotos = slogan.fotos.map((f) => ({
   src: f.foto,
   alt: f.alt || "Foto de una obra de Belfast",
+  bn: f.bn,
 }));
 
 // Las obras, en el orden que se arrastra en el panel (campo "orden"). Una obra
@@ -46,13 +47,16 @@ export const obras = entradas
       nombreHtml: degular(d.nombre),
       src: d.principal,
       alt: d.principalAlt || `Foto principal de la obra ${d.nombre}`,
+      bn: d.principalBn,
+      bnFicha: d.principalBnFicha,
       galeria: d.galeria.map((f) =>
         f.tipo === "video"
-          ? { video: f.video, alt: f.alt || `Video de la obra ${d.nombre}` }
+          ? { video: f.video, alt: f.alt || `Video de la obra ${d.nombre}`, bn: f.bn }
           : {
               src: f.foto,
               alt: f.alt || `Foto de la obra ${d.nombre}`,
               forma: FORMAS[f.forma],
+              bn: f.bn,
             },
       ),
     };

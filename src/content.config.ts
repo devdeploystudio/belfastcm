@@ -36,18 +36,23 @@ const obras = defineCollection({
       trabajo: sinVacios(texto),
       principal: image(),
       principalAlt: sinVacios(texto),
+      // "blanco y negro" de la foto principal: en las listas y en la página de la obra
+      principalBn: z.boolean().default(true),
+      principalBnFicha: z.boolean().default(false),
       galeria: z.array(
         z.discriminatedUnion("tipo", [
           z.object({
             tipo: z.literal("foto"),
             foto: image(),
             alt: sinVacios(texto),
+            bn: z.boolean().default(false),
             forma: sinVacios(z.enum(["auto", "cuadrada", "apaisada"])),
           }),
           z.object({
             tipo: z.literal("video"),
             video: texto,
             alt: sinVacios(texto),
+            bn: z.boolean().default(false),
           }),
         ]),
       ),
@@ -77,7 +82,7 @@ const inicioSlogan = unico("inicio-slogan", ({ image }) =>
     linea1: texto,
     linea2: texto,
     enlace: texto,
-    fotos: z.array(z.object({ foto: image(), alt: sinVacios(texto) })),
+    fotos: z.array(z.object({ foto: image(), alt: sinVacios(texto), bn: z.boolean().default(true) })),
   }),
 );
 
@@ -189,6 +194,7 @@ const contactoFormulario = unico("contacto-formulario", ({ image }) =>
   z.object({
     foto: image(),
     fotoAlt: sinVacios(texto),
+    fotoBn: z.boolean().default(false),
     boton: texto,
     enviadoTitulo: texto,
     enviadoTexto: texto,

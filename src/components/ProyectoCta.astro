@@ -3,7 +3,7 @@
 // edita en el panel (el "Bloque final" de esa página). Los de abajo son solo un respaldo.
 const {
   title = "¿Tenés un proyecto en mente?",
-  text = "Contanos qué querés construir y en qué etapa estás. Conversemos sobre cómo podemos trabajar juntos.",
+  text = "Contanos qué querés construir y en qué etapa estás.\nConversemos sobre cómo podemos trabajar juntos.",
   label = "Consultar por mi proyecto",
   href = "/contacto",
   line = true,
@@ -83,9 +83,11 @@ const partes = crudas.map((t, i) => ({
   }
   .proyecto__text {
     margin: 0;
-    max-width: 46ch;
+    max-width: 56ch;
     font-size: clamp(1rem, 1.35vw, 1.25rem);
     line-height: var(--lh-text);
     color: var(--grey-dark);
+    /* los Enter que se ponen en el panel se ven como renglones en la web */
+    white-space: pre-line;
   }
 </style>
