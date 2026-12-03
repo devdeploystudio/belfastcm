@@ -1,10 +1,13 @@
 ---
 import Base from "../layouts/Base.astro";
 
-// Borrador para que lo revise la clienta. Describe lo que el sitio hace hoy: si
-// se suma Google Analytics (u otra herramienta que use cookies) o se define el
-// servicio que recibe el formulario, hay que actualizarlo.
-const actualizada = "noviembre de 2026";
+import { GA_ID } from "../lib/analytics";
+
+// Borrador para que lo revise la clienta. Describe lo que el sitio hace hoy: si se
+// suma otra herramienta que use cookies o cambia el servicio que recibe el
+// formulario, hay que actualizarlo. El texto de cookies cambia solo según si
+// Google Analytics está activado (lib/analytics.ts).
+const actualizada = "diciembre de 2026";
 
 const secciones = [
   {
@@ -37,9 +40,14 @@ const secciones = [
   },
   {
     titulo: "Cookies",
-    parrafos: [
-      "Este sitio no usa cookies de publicidad ni de seguimiento. Solo guarda en tu navegador, mientras la pestaña está abierta, un dato para no repetir la animación de entrada.",
-    ],
+    parrafos: GA_ID
+      ? [
+          "Usamos Google Analytics para saber cuántas personas visitan el sitio, qué páginas miran, desde qué tipo de dispositivo y qué botones de contacto usan. Para eso Google guarda cookies en tu navegador y procesa esos datos según su propia política de privacidad. No usamos cookies de publicidad.",
+          "Podés bloquear o borrar las cookies desde la configuración de tu navegador y el sitio sigue funcionando igual. Además, guardamos mientras la pestaña está abierta un dato para no repetir la animación de entrada.",
+        ]
+      : [
+          "Este sitio no usa cookies de publicidad ni de seguimiento. Solo guarda en tu navegador, mientras la pestaña está abierta, un dato para no repetir la animación de entrada.",
+        ],
   },
   {
     titulo: "Tus derechos",

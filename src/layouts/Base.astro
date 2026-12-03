@@ -3,6 +3,7 @@ import "../styles/global.css";
 import Loader from "../components/Loader.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import Analytics from "../components/Analytics.astro";
 
 const SITE = "https://belfastcm.com";
 
@@ -43,6 +44,7 @@ const ogImage = `${SITE}/logo-og.png`;
     <link rel="preload" href="/fonts/SF-Pro-Display-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/Cormorant-Garamond-400.woff2" as="font" type="font/woff2" crossorigin />
     <slot name="head" />
+    <Analytics />
   </head>
   <body>
     <Loader />

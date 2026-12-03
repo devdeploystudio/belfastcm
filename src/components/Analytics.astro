@@ -1,0 +1,45 @@
+---
+// Google Analytics 4 con los eventos estándar de Deploy (mismos nombres que lee
+// /analiticas): click_whatsapp, click_instagram, click_email, navigation_click acá;
+// form_start y generate_lead se disparan desde la página de contacto.
+// Solo mide en belfastcm.com: ni en local ni en las direcciones de prueba, ni en /editor.
+import { GA_ID } from "../lib/analytics";
+---
+
+{GA_ID && (
+  <script is:inline define:vars={{ GA_ID }}>
+    if (/(^|\.)belfastcm\.com$/.test(location.hostname) && !location.pathname.startsWith("/editor")) {
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      // en window a propósito: los eventos se disparan desde otros scripts
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", GA_ID);
+
+      document.addEventListener("click", function (e) {
+        var link = e.target instanceof Element ? e.target.closest("a[href]") : null;
+        if (!link) return;
+        var href = link.getAttribute("href") || "";
+        var nombre = "";
+        if (/wa\.me|api\.whatsapp\.com/.test(href)) nombre = "click_whatsapp";
+        else if (/instagram\.com/.test(href)) nombre = "click_instagram";
+        else if (/linkedin\.com/.test(href)) nombre = "click_linkedin";
+        else if (/facebook\.com/.test(href)) nombre = "click_facebook";
+        else if (/google\.com\/maps|maps\.google\.|maps\.app\.goo\.gl/.test(href)) nombre = "click_maps";
+        else if (/^mailto:/.test(href)) nombre = "click_email";
+        else if (link.closest("nav") && link.origin === location.origin) nombre = "navigation_click";
+        if (!nombre) return;
+        var marcada = link.closest("[data-ubicacion]");
+        var ubicacion = marcada ? marcada.getAttribute("data-ubicacion")
+          : link.closest("header") ? "header"
+          : link.closest("footer") ? "footer"
+          : location.pathname.startsWith("/contacto") ? "pagina_contacto"
+          : "otro";
+        window.gtag("event", nombre, { ubicacion: ubicacion });
+      });
+    }
+  </script>
+)}

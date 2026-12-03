@@ -531,6 +531,11 @@ const foto = {
       alertBox.hidden = false;
     }
 
+    // Analytics (ver components/Analytics.astro): si no está cargado, no hace nada
+    const medir = (evento: string) =>
+      (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", evento, { ubicacion: "pagina_contacto" });
+    form.addEventListener("focusin", () => medir("form_start"), { once: true });
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       alertBox.hidden = true;
@@ -569,6 +574,7 @@ const foto = {
         });
         window.clearTimeout(corte);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        medir("generate_lead");
         showSent();
       } catch (err) {
         console.error("[contacto]", err);
