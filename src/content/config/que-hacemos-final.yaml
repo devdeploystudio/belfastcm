@@ -1,6 +1,8 @@
 queHacemosFinal:
   titulo: "¿Querés avanzar con tu proyecto?"
-  texto: "Nos integramos como equipo constructor y trabajamos junto a tu arquitecto o estudio. Coordinamos las decisiones técnicas y la ejecución para llevar a la realidad el diseño que desarrollaron."
+  texto: |-
+    Nos integramos como equipo constructor y trabajamos junto a tu arquitecto o estudio.
+    Coordinamos las decisiones técnicas y la ejecución para llevar a la realidad el diseño que desarrollaron.
   boton: "Conversemos sobre tu obra"
   popupEtiqueta: "Seguinos"
   popupTexto: "Seguinos en nuestras redes y mirá cómo avanzan nuestras obras."
