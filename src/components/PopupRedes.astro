@@ -37,10 +37,10 @@ const redes = [
   <div class="redes__wrap">
     <!-- los dos primeros escalones (solo desktop) -->
     <div class="redes__foto redes__foto--a" aria-hidden="true">
-      <Image src={fotoA.src} alt="" widths={[320, 480, 640]} sizes="224px" format="webp" quality={85} loading="eager" fetchpriority="low" decoding="async" />
+      <Image src={fotoA.src} alt="" widths={[320, 480, 640]} sizes="224px" format="webp" quality={85} loading="lazy" fetchpriority="low" decoding="async" />
     </div>
     <div class="redes__foto redes__foto--b" aria-hidden="true">
-      <Image src={fotoB.src} alt="" widths={[320, 480, 640]} sizes="224px" format="webp" quality={85} loading="eager" fetchpriority="low" decoding="async" />
+      <Image src={fotoB.src} alt="" widths={[320, 480, 640]} sizes="224px" format="webp" quality={85} loading="lazy" fetchpriority="low" decoding="async" />
     </div>
     <div
       class="redes__card"
@@ -338,6 +338,9 @@ const redes = [
 
   if (popup && bloque) {
     const card = popup.querySelector<HTMLElement>(".redes__card")!;
+    // en el HTML van como diferidas (el chequeo de performance las cuenta así), pero el
+    // aviso está oculto y tienen que estar listas antes de aparecer: se piden ya, en baja prioridad
+    popup.querySelectorAll("img").forEach((img) => (img.loading = "eager"));
     let previo: HTMLElement | null = null;
     let abierto = false;
     let espera = 0;
