@@ -10,17 +10,31 @@ const {
 } = Astro.props;
 
 // la palabra "proyecto" del título va en itálica + bold, en todas las páginas, y
-// lo que sigue ("en mente?", "de arquitectura?") baja al renglón de abajo. Si
-// después de "proyecto" solo viene puntuación ("…con tu proyecto?") no hay salto,
-// para que el "?" no quede solo. Se calcula acá y no en el template porque Astro
-// se confunde con las llaves de la expresión regular.
+// siempre hay dos renglones, sin depender del ancho de la pantalla:
+// - si después de "proyecto" viene texto ("en mente?", "de arquitectura?"), eso baja
+//   al renglón de abajo;
+// - si solo viene puntuación ("¿Querés avanzar con tu proyecto?"), baja al renglón de
+//   abajo "con tu proyecto?" (las dos palabras de antes y "proyecto"), así el "?" no
+//   queda solo. Si antes de "proyecto" hay menos de 3 palabras, no se corta.
+// Se calcula acá y no en el template porque Astro se confunde con las llaves de la
+// expresión regular.
 const hayTexto = (t = "") => /[A-Za-zÀ-ÿ0-9]/.test(t);
+const esProyecto = (t = "") => /^proyecto$/i.test(t);
 const crudas = String(title).split(/(proyecto)/i);
-const partes = crudas.map((t, i) => ({
-  t,
-  resaltada: /^proyecto$/i.test(t),
-  salto: /^proyecto$/i.test(t) && hayTexto(crudas[i + 1]),
-}));
+const partes: { t: string; resaltada?: boolean; salto?: boolean }[] = [];
+crudas.forEach((t, i) => {
+  if (esProyecto(t)) {
+    partes.push({ t, resaltada: true });
+    if (hayTexto(crudas[i + 1])) partes.push({ t: "", salto: true });
+    return;
+  }
+  const palabras = t.trim().split(/\s+/);
+  if (esProyecto(crudas[i + 1]) && !hayTexto(crudas[i + 2]) && palabras.length >= 3) {
+    partes.push({ t: palabras.slice(0, -2).join(" ") }, { t: "", salto: true }, { t: `${palabras.slice(-2).join(" ")} ` });
+  } else {
+    partes.push({ t });
+  }
+});
 ---
 
 <section class:list={["proyecto", { "proyecto--sin-linea": !line }]} aria-labelledby="proyecto-title">
@@ -30,14 +44,7 @@ const partes = crudas.map((t, i) => ({
     <h2 class="proyecto__title" id="proyecto-title" data-reveal>
       {
         partes.map((p) =>
-          p.resaltada ? (
-            <>
-              <em class="proyecto__em">{p.t}</em>
-              {p.salto && <br />}
-            </>
-          ) : (
-            p.t
-          ),
+          p.salto ? <br /> : p.resaltada ? <em class="proyecto__em">{p.t}</em> : p.t,
         )
       }
     </h2>
